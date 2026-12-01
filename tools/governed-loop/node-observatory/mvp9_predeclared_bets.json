@@ -1,0 +1,101 @@
+{
+  "base": {
+    "branch": "mvp9-temporal-governance",
+    "commitLabel": "L37",
+    "head": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "mainAligned": true
+  },
+  "budgets": {
+    "dwell": {
+      "budgetTicks": 24,
+      "durationMs": 3600,
+      "k": 12
+    },
+    "midiTicksPerTickUnit": 120,
+    "tickMs": 150,
+    "transitCanonical": {
+      "budgetTicks": 12,
+      "durationMs": 1800,
+      "k": 5
+    },
+    "transitLegacy": {
+      "budgetTicks": 10,
+      "durationMs": 1500,
+      "k": 5
+    }
+  },
+  "checks": {
+    "M1": {
+      "criterion": "mvp9_temporal.py contains zero float literals or float operations; every generated bar satisfies sum(d_i) == B_bar with d_i >= 1; zero remainder drift",
+      "name": "Zero-float and bar-closure law",
+      "scope": "462 masks x 12 phases = 5,544 lifted nodes for closure; all generated fixture bars"
+    },
+    "M2": {
+      "criterion": "for every mask M, weight and duration vectors under c_1 = phase are byte-identical across all 12 phases p = 0..11",
+      "name": "Phase-rooted transposition invariance (462 x 12)",
+      "scope": "5,544 lifted nodes"
+    },
+    "M3": {
+      "criterion": "zero active modal_color_pass duration rows in the re-authored section 5.1 or mvp9_temporal.py; zero modal_color_pass emissions in generated traces",
+      "name": "Legacy modal_color_pass retired",
+      "scope": "specification and runtime"
+    },
+    "M4": {
+      "criterion": "compression guard 74aa4024..., Q engine 6be94eee..., quintessence.py eefd7e1e..., SPEC-001 55eb1779..., degree ladder 7c3c403c... unchanged; eight fences pass; consecutive runs are byte-identical for JSON, MIDI, WAV and event-stream digests",
+      "name": "Guard, fence, and determinism preservation",
+      "scope": "all landed artifacts"
+    }
+  },
+  "decisions": {
+    "D1": "base L37 d75220a1; review branch mvp9-temporal-governance; single commit; no push; no tag",
+    "D2": "D2-A action-aware post-L36 replacement: snapped_to_focal OR emitted_degree == 7 -> w=1; else phase-rooted emitted_degree 1->4, 4|5->3, 2|3|6->2",
+    "D3": "base tick 150 ms (120 MIDI ticks); B_dwell=24 ticks (3600 ms, K=12); canonical B_transit=12 ticks (1800 ms); explicit legacy B_transit=10 (1500 ms); min-1 integer floor normalization with remainder priority (-w_i, i)",
+    "D4": "harmonic.C_H remains null; compression guard untouched and decoupled",
+    "D5": "11-file ledger-binding cascade plus MANIFEST.json and CHECKSUMS.sha256 stabilization; validate:release closes 418/0",
+    "D6a": "main already aligned at d75220a1",
+    "D6b": "deterministic two-pass reference WAV/MIDI fixtures in scratch; PENDING_HUMAN ear gate before main merge",
+    "D6c": "sanction the two frozen L36 prose files (a4505b97..., 21b0c60e...) so prose consistency returns 0 violations"
+  },
+  "designation": "MVP-9-TEMPORAL-GOVERNANCE (L38)",
+  "directive": "MVP-9-TEMPORAL-GOVERNANCE-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D6 confirmed 2026-12-01)",
+  "fixtureProtocol": {
+    "armI": "12-bar plagal on 2741@0: temporal d-vectors vs flat uniform 2-tick control, same 24-tick bars",
+    "armII": "20-step transit walk from 1387@0 across 4 bars of k=5 with canonical 12-tick transit budgets",
+    "armIII": "plagal pair 2773@0 (Lydian) and 1717@0 (Mixolydian) with temporal d-vectors",
+    "earGate": "PENDING_HUMAN; no agent-authored listener verdict",
+    "reference": "plagal 1453@0 temporal reference",
+    "twoPass": "each fixture rendered twice; byte-identical WAV and MIDI digests required"
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "schemaVersion": "governed-loop.mvp9-predeclared-bets.v1",
+  "status": "locked-before-evaluation",
+  "tierTable": {
+    "addressing": "phase-rooted: c_1 = phase; emitted_degree = index(emittedPc in C(node)) + 1",
+    "labels": [
+      "focal_anchor",
+      "structural_pillar",
+      "interior_step",
+      "leading_passing_tension"
+    ],
+    "rule": {
+      "focal_anchor": "emitted_degree == 1",
+      "interior_step": "emitted_degree in {2, 3, 6}",
+      "leading_passing_tension": "governanceAction == snapped_to_focal OR emitted_degree == 7",
+      "structural_pillar": "emitted_degree in {4, 5}"
+    },
+    "weights": {
+      "focal_anchor": 4,
+      "interior_step": 2,
+      "leading_passing_tension": 1,
+      "structural_pillar": 3
+    }
+  }
+}

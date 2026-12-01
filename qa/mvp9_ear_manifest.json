@@ -1,0 +1,62 @@
+{
+  "arms": {
+    "A": {
+      "label": "arm-i temporal vs uniform control on 2741 plagal",
+      "temporal": {
+        "midiSha256": "489928ddc062148e77400d168c237495179d0f085d647f8d0d8a7d8995235daa",
+        "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-i-temporal-2741.wav",
+        "wavSha256": "603b2bf409a2151dc0fd818670127cd23b6ea9459f136ef890a9dd664e9b56ff"
+      },
+      "uniformControl": {
+        "midiSha256": "ad263856ac5d370f48af422109efe7bf8bec874fbdfab5bce640f5a78452998f",
+        "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-i-flat-2741.wav",
+        "wavSha256": "6248249155b0e6103169d62a5f3b799173c7dce9354bd9b88260bb819ff87184"
+      },
+      "verbatim": "Weighted d-vectors give the bar natural rhythmic phrasing over the flat 2-tick control.",
+      "verdict": "adopt"
+    },
+    "B": {
+      "label": "arm-ii 20-step transit walk from 1387 with canonical 12-tick bars",
+      "midiSha256": "41a40f34220311aff2e94394b51652ef99ed5f40be767ccd06c457fc90a0ba9b",
+      "verbatim": "Transit pacing holds together cleanly across the 1,800 ms bars.",
+      "verdict": "adopt",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-ii-transit-1387.wav",
+      "wavSha256": "791fc7ba8222e79048bddc76c0234077e0b0ece509c3d8124e9103e2ffd95d70"
+    },
+    "C": {
+      "label": "arm-iii modal pair 2773 / 1717 plagal",
+      "lydian": {
+        "midiSha256": "21cfc6c2e92e8dfb4be695a3ffaec9e44af7ea88039be87265f07eb7917ced53",
+        "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-iii-lydian-2773.wav",
+        "wavSha256": "d730860b5bad0e272fe9fe885caac413a12608a9d63f9e6258bca7e32f72fe28"
+      },
+      "mixolydian": {
+        "midiSha256": "60bcd412daffc4c0faa51ddb20e6dcd9474d2b790069b950eb39739c729385ab",
+        "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-iii-mixolydian-1717.wav",
+        "wavSha256": "8c34b7ef467c2e1c472b548ac481b45020c69523060b641a7319211ffb67fdf6"
+      },
+      "verbatim": "Temporal governance transfers cleanly across modal containers while keeping the melody anchored in the focal kernel.",
+      "verdict": "adopt"
+    }
+  },
+  "directive": "MVP-9-TEMPORAL-GOVERNANCE-DIR-1",
+  "listenCommand": "ffplay -autoexit -nodisp -loglevel error <path>",
+  "notes": [
+    "ear gate is human; no agent-authored listener field",
+    "audio lives in scratch; WAV and MIDI digests pin the bytes",
+    "verdicts adopt/reject/revise per arm in Erick's words"
+  ],
+  "overallVerdict": "adopt",
+  "reference": {
+    "label": "plagal 1453 temporal reference",
+    "midiSha256": "aab4ac04e3326005dfb3fde7356d11a4d0def16feffd71ced62bbb4ba531e826",
+    "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-reference-plagal-1453.wav",
+    "wavSha256": "f2926a9cba37b495f7649dc263c42ed9744ec47e7707a57fa6f93816e8a9d2ed"
+  },
+  "schemaVersion": "governed-loop.mvp9-ear-manifest.v1",
+  "signed": true,
+  "signedAt": "2026-12-01",
+  "signedBy": "Erick",
+  "signedNote": "Human ear gate signed by Erick on 2026-12-01. The per-arm verdicts and verbatim words are transcribed from the signed listening session; no agent-authored listener field.",
+  "status": "SIGNED"
+}

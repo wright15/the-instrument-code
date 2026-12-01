@@ -101,6 +101,19 @@ const SANCTIONED_FINGERPRINT_RECORDS = [
     path: "scrum/plan/mvp8-2b-scope-closing-report.md",
     sha256: "f1a796cbdfb9dbb7e3b4d632f3e94fe678a7e914db607e8e620f1c92425ce101",
   },
+  {
+    // ADJ-PLANNING-SEAT-20261201-PROSE-L36: frozen L36 closing report; the six
+    // patch and WAV digests are bound as historical evidence only. Bytes frozen.
+    path: "scrum/plan/mvp8-7-kernel-melody-closing-report.md",
+    sha256: "a4505b9728d5e52c2c23ed8422d5230aafa42fa449ad7f5a7a3e37573e0b3f6d",
+  },
+  {
+    // ADJ-PLANNING-SEAT-20261201-PROSE-L36: frozen L36 directive; the wrapped
+    // ledger hash and the four K3 WAV digests are bound as historical evidence
+    // only. Bytes frozen.
+    path: "scrum/plan/mvp8-7-kernel-melody-dir-1.md",
+    sha256: "21b0c60e9c489fe744b32140fc17fa0150a487ac9b93437b11fef4a147db1041",
+  },
 ];
 
 // ADJ-PLANNING-SEAT-20261102-PROSE-M5_5: the MVP5.5 orbit spectral catalog is

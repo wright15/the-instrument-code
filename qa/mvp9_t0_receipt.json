@@ -1,0 +1,101 @@
+{
+  "base": {
+    "branch": "mvp9-temporal-governance",
+    "branchExpected": "mvp9-temporal-governance",
+    "checksumsSha256": "7ec57aaadc72996f59688aafbbe8a1e17fd5815c4492fa3d62e6eae8aa008bc1",
+    "head": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "headExpected": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "headMatch": true,
+    "ledgerLines": 4662,
+    "ledgerSha256": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9",
+    "mainAlignedAtL37": true,
+    "mainHead": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "manifestFileCount": 2093,
+    "manifestSha256": "331d14c446ad0a500fc3adfad4214df469575579c1e9417e29ff990859810e15",
+    "manifestTotalBytes": 306035415,
+    "originMainHead": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "treeClean": true
+  },
+  "date": "2026-12-01",
+  "decisions": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6"
+  ],
+  "directive": "MVP-9-TEMPORAL-GOVERNANCE-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D6 confirmed 2026-12-01)",
+  "guard": {
+    "namespace": "harmonic.C_H",
+    "sha256": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+    "status": "unresolved",
+    "value": null
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "pinMismatches": [],
+  "pins": {
+    "docs/specs/degree-ladder-v0.1.0.md": {
+      "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "match": true
+    },
+    "docs/specs/fivefold_constructs_engine_spec.md": {
+      "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "match": true
+    },
+    "provenance/DECISION_LEDGER.md": {
+      "actual": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9",
+      "expected": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9",
+      "match": true
+    },
+    "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json": {
+      "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "match": true
+    },
+    "src/fivefold/quintessence.py": {
+      "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "match": true
+    },
+    "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py": {
+      "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "match": true
+    }
+  },
+  "predeclaredBets": {
+    "path": "tools/governed-loop/node-observatory/mvp9_predeclared_bets.json",
+    "sha256": "03fff06f8e65fa79aba86f386e132234b3d06a778dc1bc8be138079d84be7672",
+    "status": "locked-before-evaluation"
+  },
+  "predeclaredChecks": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "release": {
+    "checksFailed": 0,
+    "checksPassed": 418,
+    "releaseId": "seven-governors-integrated-1.9.0",
+    "reportSha256": "2f75c95091b159fac2fa5c668a4f72b93a6801ef76de143c5317b886e9c10a93",
+    "verdict": "PASS"
+  },
+  "repoWrites": 2,
+  "schemaVersion": "governed-loop.mvp9-t0.v1",
+  "status": "COMPLETE",
+  "stopRulesTriggered": [],
+  "task": "T0"
+}

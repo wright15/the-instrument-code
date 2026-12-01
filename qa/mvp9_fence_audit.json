@@ -1,0 +1,124 @@
+{
+  "artifacts": {
+    "directive": {
+      "path": "scrum/plan/mvp9-temporal-governance-dir-1.md",
+      "sha256": "5eae4fbd9e814c3a18347b67fc030d43d5dbdaabd33658e5398737447e87319f"
+    },
+    "earManifest": {
+      "path": "qa/mvp9_ear_manifest.json",
+      "sha256": "40bd383ced1c9df9223d987929da10cca35de334c0e25c59bd723c4b84a43106"
+    },
+    "earScorecard": {
+      "path": "qa/mvp9_ear_scorecard.json",
+      "sha256": "146be20691fedfdc9f18c9ff3359a7217a2a20c0e7f3831252d5157963c19ade"
+    },
+    "engine": {
+      "path": "tools/governed-loop/node-observatory/mvp9_temporal.py",
+      "sha256": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da"
+    },
+    "predeclaredBets": {
+      "path": "tools/governed-loop/node-observatory/mvp9_predeclared_bets.json",
+      "sha256": "03fff06f8e65fa79aba86f386e132234b3d06a778dc1bc8be138079d84be7672"
+    },
+    "roadmap": {
+      "path": "scrum/plan/post-mvp8-architecture-and-mvp9-roadmap.md",
+      "sha256": "6a8aa30d61834c8cbe3ee1c1ad8069a4f29685df9895b838e2266a695f1227d6"
+    },
+    "t0Receipt": {
+      "path": "qa/mvp9_t0_receipt.json",
+      "sha256": "a27880ae0df51bcb77129281ea00574cde7af0356d10e140af93d262b2e759c6"
+    },
+    "taskAReceipt": {
+      "path": "qa/mvp9_task_a_receipt.json",
+      "sha256": "a31ee6156449adf2f013a11f95d53252132d51673325ee643b9dbf54e98aceeb"
+    },
+    "taskBReceipt": {
+      "path": "qa/mvp9_task_b_receipt.json",
+      "sha256": "1a87e28f868ccdbdc7e490e09e13e25aa1565bbb35b409012ac9d72626b3b703"
+    },
+    "tests": {
+      "path": "tests/test_mvp9_temporal_governance.py",
+      "sha256": "695f3e065198e531a95fbafc02002f03243ae76fa7a70a751aaf85bbd226cda9"
+    }
+  },
+  "date": "2026-12-01",
+  "directive": "MVP-9-TEMPORAL-GOVERNANCE-DIR-1",
+  "fences": {
+    "cHNull": {
+      "pass": true,
+      "sha256": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5"
+    },
+    "degreesAndStride": {
+      "note": "degrees 1-7 and integer shapes; no tonal-quality primitives",
+      "pass": true
+    },
+    "hypothesisAndChoiceTags": {
+      "note": "no admission; guard flags preserved",
+      "pass": true
+    },
+    "noRomanNumeralLabels": {
+      "hits": [],
+      "pass": true,
+      "scope": "MVP-9 machine records, engine, and tests"
+    },
+    "noWeightsInOntology": {
+      "note": "degree ladder unchanged; no weights in the temporal engine",
+      "pass": true
+    },
+    "qEngineUntouchedUnadmitted": {
+      "note": "Q engine byte-identical and unadmitted; the temporal layer only reads traces",
+      "pass": true,
+      "sha256": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23"
+    },
+    "zeroLlmCalls": {
+      "pass": true
+    },
+    "zeroSymbolicFloats": {
+      "floatReceipts": {},
+      "note": "acoustic stats are integer millis and Q15 values",
+      "pass": true
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "legacyDurationRows": 0,
+  "llmCalls": 0,
+  "modalColorPassEngineReferences": 0,
+  "pass": true,
+  "pins": {
+    "docs/specs/degree-ladder-v0.1.0.md": {
+      "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "match": true
+    },
+    "docs/specs/fivefold_constructs_engine_spec.md": {
+      "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "match": true
+    },
+    "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json": {
+      "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "match": true
+    },
+    "src/fivefold/quintessence.py": {
+      "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "match": true
+    },
+    "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py": {
+      "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "match": true
+    }
+  },
+  "pinsPass": true,
+  "schemaVersion": "governed-loop.mvp9-fence-audit.v1",
+  "task": "Task C fence audit"
+}

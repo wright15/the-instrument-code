@@ -137,11 +137,35 @@ With pitch-class selection and connector voice leading locked in `L28`, the rema
 
 The **Meter and Duration Law (`MVP-9`)** introduces temporal governance as a pure overlay above `quintessence.py`, preserving the 16-state $Q_z = Q_1^z$ substrate byte-identically:
 
-### 5.1 Station Duration Weighting ($\mathbf{d}$-Vectors)
-Instead of a uniform $\Delta t = 300\text{ ms}$, each micro step receives an integer millisecond duration $d(s, \text{orbit\_index}, \text{action})$ determined by its structural role in the $Q$ cycle:
-- **Focal Downbeats & Structural Window (`sub == 0` or `orbit_index` $\in \{0..4\}$):** Longer integer weights (e.g., $d_{\text{focal}} \in \{450, 600\}\text{ ms}$), giving agogic weight to pentatonic home tones.
-- **Modal Color Tail Passes (`orbit_index` $\in \{5..11\}$, `governanceAction == "modal_color_pass"`):** Shorter passing weights (e.g., $d_{\text{color}} \in \{150, 200\}\text{ ms}$), allowing non-focal degrees ($\sharp 4$, $\sharp 7$, $\flat 6$) to resolve briskly into the next focal station.
-- **Still-Set Holds (`nextQ` $\in \{12..15\}$):** Sustained cadential pedal weights.
+### 5.1 Station Duration Weighting ($\mathbf{d}$-Vectors) — Re-Authored at `L38` (MVP-9)
+
+The standing candidate below was re-authored and landed as `L38`
+(`MVP-9-TEMPORAL-GOVERNANCE`, directive `MVP-9-TEMPORAL-GOVERNANCE-DIR-1`
+rev 1, endorsed 2026-12-01). After `L36`'s strict focal snap, `modal_color_pass`
+emissions are identically zero; the legacy tail-color duration row is retired.
+Every symbolic duration is an exact positive integer tick count, and every
+degree reference is phase-rooted (`c_1 = phase`).
+
+**Base tick quantum:** `150 ms` (`120` MIDI ticks at `100 BPM`, `480` ticks per
+quarter). Dwell bars use `B_dwell = 24` ticks (`3,600 ms`, `K = 12`); the
+canonical `Z_12`-closed transit budget is `B_transit = 12` ticks
+(`1,800 ms`, `K = 5`), with `B_transit = 10` ticks (`1,500 ms`) supported as an
+explicit legacy-parity parameter.
+
+| Event / step classification (phase-rooted `c_1 = phase`) | Discrete structural trigger | Integer weight `w_i` (base ticks) |
+|---|---|---|
+| Focal anchor / cadential resolution | remaining steps with `emitted_degree == 1` (phase root) | `4` |
+| Primary structural pillar | remaining steps with `emitted_degree in {4, 5}` | `3` |
+| Interior diatonic / orbit-station step | remaining steps with `emitted_degree in {2, 3, 6}` | `2` |
+| Leading / passing tension step (replaces `modal_color_pass`) | `governanceAction == "snapped_to_focal"` or `emitted_degree == 7` | `1` |
+
+**Exact bar-closure rule (zero drift).** Given `N` events with integer weights
+`w_1..w_N` in `{1, 2, 3, 4}` and integer budget `B_bar >= N`, the `d`-vector is
+a pure-integer min-1 floor allocation with deterministic remainder priority
+(focal anchor > pillar > interior > leading, tie-broken by earliest metric
+index). Every event receives `d_i >= 1`, `sum(d_i) = B_bar` exactly, and the
+schedule is `startTick_0 = 0`, `startTick_i = sum(d_1..d_{i-1})`; no
+floating-point rounding exists in the law.
 
 ### 5.2 Metric Groupings Derived from Subnode Geometry
 Rather than imposing arbitrary external time signatures, metric groupings are derived from the active container/subnode pair:
@@ -149,15 +173,17 @@ Rather than imposing arbitrary external time signatures, metric groupings are de
 - **Fifth-Stack Cycle Partitions ($3/4$, $4/4$, $6/8$, $12/8$):** Partitions the 12-station traversal cycle into $3 \times 4$, $4 \times 3$, or $2 \times 6$ accent grids aligned with `structural_window_snap`.
 
 ### 5.3 Elastic $K$-Step Phrase Dynamics
-Bar length $K_{\text{bar}} \in \{5, 6, 8, 12, 16\}$ becomes a function of section role and dispersion class:
+Bar length $K_{\text{bar}} \in \{5, 6, 8, 12, 16\}$ becomes a function of section role and dispersion class. Under the re-authored integer law (`L38`), dwell-class bars use $B_{\text{bar}}(K) = 2K$ ticks and the $K = 5$ transit bar uses the canonical $12$-tick budget (or the explicit $10$-tick legacy parity budget):
 - **High-Tension / Satellite Transit:** Contracted $K \in \{5, 6\}$ for rapid harmonic rhythm across connector bridges.
 - **Interior Dwell Pillars:** Standard $K \in \{8, 12\}$ for modal establishment.
 - **Terminal & Cadential Resolution Pillars (Law 5):** Expanded $K \in \{12, 16\}$ with weighted focal downbeats and raised-cosine master fade (`2,205` samples / `50 ms`).
 
 ### 5.4 Predeclared Invariants for `MVP-9`
-1. **Zero Symbolic Floats (Modality 1):** All duration vectors $\mathbf{d}$, meter ratios, and bar timelines must be represented as exact integers (milliseconds or integer tick subdivisions).
+1. **Zero Symbolic Floats (Modality 1):** All duration vectors $\mathbf{d}$, meter ratios, and bar timelines must be represented as exact integers (millisecond values derived as integer multiples of the `150 ms` tick, or integer tick subdivisions).
 2. **Seam & Fade Integrity:** Legato pad overlap (`releaseSeconds`) and master fade must pass the existing `SeamMeter` (`medianDepthDb < 6.0`, `maxDepthDb < 12.0`) and terminal silence (`maxAbsLast32 < 10`) gates under variable bar durations.
 3. **Stem-Isolated Law-3 Preservation (`B4'a'` & `B4'b'`):** Duration weighting must preserve `r(lead_stem_centroid, duration_weighted_mean_pc) >= 0.90` on multi-office pieces and maintain a positive governed lead-over-container margin.
+4. **Exact Bar Closure (`L38`):** `sum(d_i) = B_bar` with `d_i >= 1` on `100%` of generated bars and phrases; `startTick_0 = 0`; zero tick drift across multi-hundred-bar runs.
+5. **Phase-Rooted Invariance (`L38`):** `d`-vectors are identical across all 12 phases `p = 0..11` for each of the `462` masks under `c_1 = phase`; consecutive runs are byte-identical for JSON, MIDI, WAV, and event-stream digests.
 
 ---
 

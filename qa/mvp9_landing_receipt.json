@@ -1,0 +1,443 @@
+{
+  "artifacts": {
+    "provenance/DECISION_LEDGER.md": {
+      "bytes": 480752,
+      "sha256": "c463adcfb39f254883a81bc4d08e3f394d8b6d989ec12e1f8b9d74f2cbc47fb6"
+    },
+    "qa/mvp9_ear_manifest.json": {
+      "bytes": 3461,
+      "sha256": "40bd383ced1c9df9223d987929da10cca35de334c0e25c59bd723c4b84a43106"
+    },
+    "qa/mvp9_ear_scorecard.json": {
+      "bytes": 909,
+      "sha256": "146be20691fedfdc9f18c9ff3359a7217a2a20c0e7f3831252d5157963c19ade"
+    },
+    "qa/mvp9_fence_audit.json": {
+      "bytes": 4549,
+      "sha256": "21d9d449ad6cb1daee4266ef1a587fabe8e52480dc40ddfc415249b146ff0d85"
+    },
+    "qa/mvp9_t0_receipt.json": {
+      "bytes": 3643,
+      "sha256": "a27880ae0df51bcb77129281ea00574cde7af0356d10e140af93d262b2e759c6"
+    },
+    "qa/mvp9_task_a_receipt.json": {
+      "bytes": 1398,
+      "sha256": "a31ee6156449adf2f013a11f95d53252132d51673325ee643b9dbf54e98aceeb"
+    },
+    "qa/mvp9_task_b_receipt.json": {
+      "bytes": 28774,
+      "sha256": "1a87e28f868ccdbdc7e490e09e13e25aa1565bbb35b409012ac9d72626b3b703"
+    },
+    "scripts/validate-validation-prose-consistency.mjs": {
+      "bytes": 16135,
+      "sha256": "83f6e11d19f02d1fcdfc830aa0ea1d3e1c0c0f0164d848142c4949a8511ae815"
+    },
+    "scrum/plan/mvp9-temporal-governance-closing-report.md": {
+      "bytes": 7391,
+      "sha256": "ca18d45848a0daf13c828451aec0ff7f7ff85abb43567d46623b2bab82a78df7"
+    },
+    "scrum/plan/mvp9-temporal-governance-dir-1.md": {
+      "bytes": 7851,
+      "sha256": "5eae4fbd9e814c3a18347b67fc030d43d5dbdaabd33658e5398737447e87319f"
+    },
+    "scrum/plan/post-mvp8-architecture-and-mvp9-roadmap.md": {
+      "bytes": 23021,
+      "sha256": "6a8aa30d61834c8cbe3ee1c1ad8069a4f29685df9895b838e2266a695f1227d6"
+    },
+    "tests/test_mvp9_temporal_governance.py": {
+      "bytes": 13101,
+      "sha256": "695f3e065198e531a95fbafc02002f03243ae76fa7a70a751aaf85bbd226cda9"
+    },
+    "tools/governed-loop/node-observatory/mvp9_predeclared_bets.json": {
+      "bytes": 4483,
+      "sha256": "03fff06f8e65fa79aba86f386e132234b3d06a778dc1bc8be138079d84be7672"
+    },
+    "tools/governed-loop/node-observatory/mvp9_temporal.py": {
+      "bytes": 10799,
+      "sha256": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da"
+    }
+  },
+  "authorization": {
+    "D1": "confirmed: review branch mvp9-temporal-governance off L37 d75220a1; single commit; no push; no tag",
+    "D2": "confirmed D2-A: snapped_to_focal or emitted_degree == 7 -> 1; remaining 1 -> 4, 4|5 -> 3, 2|3|6 -> 2",
+    "D3": "confirmed: 150 ms tick; dwell 24 ticks; canonical transit 12 ticks; legacy 10 ticks; min-1 integer floor with remainder priority (-w_i, i)",
+    "D4": "confirmed: harmonic.C_H null; compression guard untouched and decoupled",
+    "D5": "confirmed: 11-file ledger-binding cascade; release closes 418/0",
+    "D6a": "confirmed: main already aligned at d75220a1",
+    "D6b": "confirmed: two-pass fixtures in scratch; ear gate PENDING_HUMAN before main merge",
+    "D6c": "confirmed: frozen L36 prose files sanctioned; prose consistency 0 violations"
+  },
+  "base": {
+    "branch": "mvp9-temporal-governance",
+    "commitLabel": "L37",
+    "head": "d75220a19c228dab8f5c6e3f815d22ca24c544f9",
+    "mainAligned": true,
+    "push": false,
+    "tag": false
+  },
+  "cascade": {
+    "bindingFileCount": 11,
+    "outputCount": 9,
+    "outputs": [
+      {
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "postBytes": 194194,
+        "postSha256": "d8b6e021e38609b337efef95eddcfd40c2e363b9bc00451246d564bc2e058de4",
+        "preBytes": 194194,
+        "preSha256": "e702534d7935f9330fa38a42c5e0d16271256d668ac8def1b26c940318b86310",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "postBytes": 3927,
+        "postSha256": "b4dec0cd5509278431cfe74409647ef5e1ac27963582660344693088f4415873",
+        "preBytes": 3927,
+        "preSha256": "bee12ba42fb7648ca8e1e3eb85e105ba2b2407cb62138cf6ae329e86dc83aa09",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "postBytes": 12645,
+        "postSha256": "e497e0d0f6285d114dbb10e233fa0e3eeba5d9b079ca5480969ec4c78fd676c9",
+        "preBytes": 12645,
+        "preSha256": "51a9b80da0da88e227d8a50710a66c6e9cfb3290bedf1ecb996a00478b271d35",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "qa/pentatonic-binding-audit-closure.json",
+        "postBytes": 4552,
+        "postSha256": "af16413bdd25f938178a8c06d90f6fc55fe24aa634cd6288c2a55b872d07429c",
+        "preBytes": 4552,
+        "preSha256": "cf4dea623ee10dd046e320e8f2f12127e42f2ea2b67b66e5cbc2add85cf678e9",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "qa/fivefold-engine-promotion-evidence.json",
+        "postBytes": 23220,
+        "postSha256": "cff862173c632749800cb6ed7550c15104e082aaad764ac5392c98ae6ebcd5eb",
+        "preBytes": 23220,
+        "preSha256": "184f750ef94fee71d5188839bc14e4f612ceb97cbe53e9bc0d8bea8347299f14",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/field-derivation-bundle.v1.json",
+        "postBytes": 2783,
+        "postSha256": "c873092447a7a173cd1c98f0cfcbe8131dff7b6ec453525ff3b8dc918a473d8a",
+        "preBytes": 2783,
+        "preSha256": "3179866310205792df86213ee5d99cb207a312d6af7ac82bc0134224241da035",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/taxonomy-read-model.v1.json",
+        "postBytes": 664518,
+        "postSha256": "843dcc242f6ee69d731da275d9d1e78897ef55a37e22b48c75712efcddbc6fd8",
+        "preBytes": 664518,
+        "preSha256": "c6234448cf74790955435519c264d9016e4fe8ce3d88c7dc4736e17559753ab4",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+        "postBytes": 66006,
+        "postSha256": "10b1fba259deabae52f21b09edfe3bf9deb362f2c656cdfa68ca93e5251b7420",
+        "preBytes": 66006,
+        "preSha256": "8400f29dce5dc5f1689fb408b846ee2a5aedea356c56e7d07b0d861ac848e65f",
+        "semanticDrift": []
+      },
+      {
+        "normalizedEqual": true,
+        "path": "qa/shadow-ladder-validation.json",
+        "postBytes": 5382,
+        "postSha256": "4934d6ed70d74af81deb5efea8b86cd82370ea8faacf3bf10e184969b9a87a81",
+        "preBytes": 5382,
+        "preSha256": "68e08ca8e3855dc9dbf5c147f66469ed61ca194e6aac33b63f9e8b988311c698",
+        "semanticDrift": []
+      }
+    ],
+    "reportCount": 2,
+    "scripts": [
+      "scripts/generate-fifth-space-census.py",
+      "scripts/generate-shadow-ladder.py",
+      "scripts/generate-twin-hub-convergence.py",
+      "scripts/build-pentatonic-binding-audit-closure.mjs",
+      "scripts/build-fivefold-engine-promotion-evidence.py",
+      "scripts/build-orrery-taxonomy-read-model.mjs",
+      "scripts/build-orrery-d-tier-taxonomy-dataset.mjs",
+      "scripts/build-field-derivation-bundle.mjs",
+      "scripts/validate-shadow-ladder.py"
+    ],
+    "semanticInvariancePass": true,
+    "validationReports": [
+      {
+        "path": "qa/integrated-release-validation.json",
+        "postBytes": 89422,
+        "postSha256": "bcd3526025d7ba6f1612f7d6de9b67acd88afe66ae839be3e2341570bae01d3d",
+        "preBytes": 89422,
+        "preSha256": "74e71bf6459b205d5ba9967a11f1b36387b9a57068beefdb35e0c7182431d462"
+      },
+      {
+        "path": "qa/validation-prose-consistency.json",
+        "postBytes": 110086,
+        "postSha256": "73096d6c9b09ff68944b25bbedfe3f701dfd5ab34af86434b03c2dbb726e0831",
+        "preBytes": 109863,
+        "preSha256": "7e13f47f2fb5450a8060f2d40a142fbfcc630d5d2d2636e8cffd57d08a7b8198"
+      }
+    ]
+  },
+  "change": {
+    "budgets": {
+      "dwell": 24,
+      "transitCanonical": 12,
+      "transitLegacy": 10
+    },
+    "engine": {
+      "bytes": 10799,
+      "sha256": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da"
+    },
+    "engineTickMs": 150,
+    "qEngineUntouched": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+    "roadmapSection51Reauthored": true,
+    "tierWeights": {
+      "focal_anchor": 4,
+      "interior_step": 2,
+      "leading_passing_tension": 1,
+      "structural_pillar": 3
+    }
+  },
+  "checks": {
+    "M1": {
+      "closureFailures": 0,
+      "floatScanClean": true,
+      "generatedBars": 11088,
+      "pass": true
+    },
+    "M2": {
+      "evaluatedNodes": 5544,
+      "invarianceFailures": 0,
+      "pass": true
+    },
+    "M3": {
+      "pass": true
+    },
+    "M4": {
+      "pass": true,
+      "twoPassByteIdentical": true
+    }
+  },
+  "closure": {
+    "manifestBeforeReceipt": {
+      "checksumsSha256": "75e0d0cf584d2ff95fe384f68bd58844dc0a4853bdde2fcc98c24e0732dbe4b5",
+      "fileCount": 2105,
+      "sha256": "9171a47c12575cf86a81de3e476705217e95a4eb5f210707c3b12c55167bae22",
+      "totalBytes": 306148098
+    },
+    "manifestNote": "MANIFEST.json and CHECKSUMS.sha256 are regenerated after this receipt is written so the receipt is included; validate:manifest then proves freshness. manifestBeforeReceipt records the pre-inclusion state.",
+    "prose": {
+      "reportSha256": "73096d6c9b09ff68944b25bbedfe3f701dfd5ab34af86434b03c2dbb726e0831",
+      "verdict": "PASS",
+      "violations": 0
+    },
+    "release": {
+      "checksFailed": 0,
+      "checksPassed": 418,
+      "releaseId": "seven-governors-integrated-1.9.0",
+      "reportSha256": "bcd3526025d7ba6f1612f7d6de9b67acd88afe66ae839be3e2341570bae01d3d",
+      "verdict": "PASS"
+    },
+    "shadowLadderValidation": "PASS"
+  },
+  "date": "2026-12-01",
+  "diffScope": {
+    "changedCount": 19,
+    "changedPaths": [
+      "CHECKSUMS.sha256",
+      "MANIFEST.json",
+      "canonical/fivefold-incubator/fifth-space-census-v0.json",
+      "canonical/fivefold-incubator/shadow-ladder-v0.json",
+      "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+      "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+      "orrery/src/generated/field-derivation-bundle.v1.json",
+      "orrery/src/generated/taxonomy-read-model.v1.json",
+      "provenance/DECISION_LEDGER.md",
+      "qa/fivefold-engine-promotion-evidence.json",
+      "qa/integrated-release-validation.json",
+      "qa/mvp9_ear_manifest.json",
+      "qa/mvp9_ear_scorecard.json",
+      "qa/mvp9_fence_audit.json",
+      "qa/pentatonic-binding-audit-closure.json",
+      "qa/shadow-ladder-validation.json",
+      "qa/validation-prose-consistency.json",
+      "scrum/plan/mvp9-temporal-governance-closing-report.md",
+      "tests/test_mvp9_temporal_governance.py"
+    ],
+    "forbidden": [],
+    "pass": true
+  },
+  "directive": "MVP-9-TEMPORAL-GOVERNANCE-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D6 confirmed 2026-12-01)",
+  "earGate": {
+    "armVerbatim": {
+      "A": "Weighted d-vectors give the bar natural rhythmic phrasing over the flat 2-tick control.",
+      "B": "Transit pacing holds together cleanly across the 1,800 ms bars.",
+      "C": "Temporal governance transfers cleanly across modal containers while keeping the melody anchored in the focal kernel."
+    },
+    "armVerdicts": {
+      "A": "adopt",
+      "B": "adopt",
+      "C": "adopt"
+    },
+    "manifest": {
+      "path": "qa/mvp9_ear_manifest.json",
+      "sha256": "40bd383ced1c9df9223d987929da10cca35de334c0e25c59bd723c4b84a43106"
+    },
+    "note": "human ear gate SIGNED 2026-12-01; all three arms adopt",
+    "overallVerdict": "adopt",
+    "scorecard": {
+      "path": "qa/mvp9_ear_scorecard.json",
+      "sha256": "146be20691fedfdc9f18c9ff3359a7217a2a20c0e7f3831252d5157963c19ade"
+    },
+    "signed": true,
+    "signedAt": "2026-12-01",
+    "signedBy": "Erick",
+    "status": "SIGNED"
+  },
+  "fixtures": [
+    {
+      "arm": "A",
+      "bars": 4,
+      "label": "mvp9-arm-i-temporal-2741",
+      "midiSha256": "489928ddc062148e77400d168c237495179d0f085d647f8d0d8a7d8995235daa",
+      "node": "2741@0",
+      "totalDurationMs": 14400,
+      "totalTicks": 96,
+      "traceSha256": "15bdd4464c62795f97bca67ea8dda8f18e502dbf7e388eaddfcbf81ad36c476a",
+      "twoPassIdentical": true,
+      "variant": "temporal",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-i-temporal-2741.wav",
+      "wavSha256": "603b2bf409a2151dc0fd818670127cd23b6ea9459f136ef890a9dd664e9b56ff"
+    },
+    {
+      "arm": "A",
+      "bars": 4,
+      "label": "mvp9-arm-i-flat-2741",
+      "midiSha256": "ad263856ac5d370f48af422109efe7bf8bec874fbdfab5bce640f5a78452998f",
+      "node": "2741@0",
+      "totalDurationMs": 14400,
+      "totalTicks": 96,
+      "traceSha256": "d5c16f717b7af91c042ddc327273f79e62e27c89d463e58f710b73179e67a1cd",
+      "twoPassIdentical": true,
+      "variant": "uniform_control",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-i-flat-2741.wav",
+      "wavSha256": "6248249155b0e6103169d62a5f3b799173c7dce9354bd9b88260bb819ff87184"
+    },
+    {
+      "arm": "B",
+      "bars": 4,
+      "label": "mvp9-arm-ii-transit-1387",
+      "midiSha256": "41a40f34220311aff2e94394b51652ef99ed5f40be767ccd06c457fc90a0ba9b",
+      "node": "1387@0",
+      "totalDurationMs": 7200,
+      "totalTicks": 48,
+      "traceSha256": "33508716341a7867e6eb029f08cb12d189d4a02b81bad5518724d52144ca132c",
+      "twoPassIdentical": true,
+      "variant": "temporal",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-ii-transit-1387.wav",
+      "wavSha256": "791fc7ba8222e79048bddc76c0234077e0b0ece509c3d8124e9103e2ffd95d70"
+    },
+    {
+      "arm": "C",
+      "bars": 4,
+      "label": "mvp9-arm-iii-lydian-2773",
+      "midiSha256": "21cfc6c2e92e8dfb4be695a3ffaec9e44af7ea88039be87265f07eb7917ced53",
+      "node": "2773@0",
+      "totalDurationMs": 14400,
+      "totalTicks": 96,
+      "traceSha256": "745e4de45297ff05b15d0763ce85121138cdfae80090ae48657b9dc31028fd07",
+      "twoPassIdentical": true,
+      "variant": "temporal",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-iii-lydian-2773.wav",
+      "wavSha256": "d730860b5bad0e272fe9fe885caac413a12608a9d63f9e6258bca7e32f72fe28"
+    },
+    {
+      "arm": "C",
+      "bars": 4,
+      "label": "mvp9-arm-iii-mixolydian-1717",
+      "midiSha256": "60bcd412daffc4c0faa51ddb20e6dcd9474d2b790069b950eb39739c729385ab",
+      "node": "1717@0",
+      "totalDurationMs": 14400,
+      "totalTicks": 96,
+      "traceSha256": "4c9c2ac5fdf56b9e94694425d2f46c2b6052f6f374e296e2460b96624984d304",
+      "twoPassIdentical": true,
+      "variant": "temporal",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-arm-iii-mixolydian-1717.wav",
+      "wavSha256": "8c34b7ef467c2e1c472b548ac481b45020c69523060b641a7319211ffb67fdf6"
+    },
+    {
+      "arm": "REF",
+      "bars": 4,
+      "label": "mvp9-reference-plagal-1453",
+      "midiSha256": "aab4ac04e3326005dfb3fde7356d11a4d0def16feffd71ced62bbb4ba531e826",
+      "node": "1453@0",
+      "totalDurationMs": 14400,
+      "totalTicks": 96,
+      "traceSha256": "a5ce0e04b377788b276432fa8b32d08425c07d102cdb8c4dba434a6e4612644f",
+      "twoPassIdentical": true,
+      "variant": "temporal",
+      "wavPath": "/home/erick/workspace/scratch-governed-loop-run/mvp9_temporal_governance/task-b/sessions/mvp9-reference-plagal-1453.wav",
+      "wavSha256": "f2926a9cba37b495f7649dc263c42ed9744ec47e7707a57fa6f93816e8a9d2ed"
+    }
+  ],
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "harmonicBandStatus": "stated_hypothesis",
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "qEngineAdmissionStatus": "unadmitted",
+    "tierClassifier": false
+  },
+  "ledger": {
+    "after": {
+      "bytes": 480752,
+      "lines": 4687,
+      "sha256": "c463adcfb39f254883a81bc4d08e3f394d8b6d989ec12e1f8b9d74f2cbc47fb6"
+    },
+    "before": {
+      "bytes": 474072,
+      "lines": 4662,
+      "sha256": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9"
+    },
+    "entryOccurrences": 1,
+    "prefixIdentity": true
+  },
+  "llmCalls": 0,
+  "proseSanction": {
+    "adjudication": "ADJ-PLANNING-SEAT-20261201-PROSE-L36",
+    "files": [
+      {
+        "fingerprintsBound": 6,
+        "path": "scrum/plan/mvp8-7-kernel-melody-closing-report.md",
+        "sha256": "a4505b9728d5e52c2c23ed8422d5230aafa42fa449ad7f5a7a3e37573e0b3f6d"
+      },
+      {
+        "fingerprintsBound": 5,
+        "path": "scrum/plan/mvp8-7-kernel-melody-dir-1.md",
+        "sha256": "21b0c60e9c489fe744b32140fc17fa0150a487ac9b93437b11fef4a147db1041"
+      }
+    ],
+    "script": "scripts/validate-validation-prose-consistency.mjs",
+    "scriptSha256": "83f6e11d19f02d1fcdfc830aa0ea1d3e1c0c0f0164d848142c4949a8511ae815"
+  },
+  "repoWrites": 20,
+  "schemaVersion": "governed-loop.mvp9-landing-receipt.v1",
+  "status": "COMPLETE",
+  "stopRulesTriggered": []
+}
