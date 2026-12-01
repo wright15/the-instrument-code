@@ -2,8 +2,8 @@
   "package": "seven-governors-integrated-release",
   "version": "1.9.0",
   "generatedAt": "2026-10-13T00:00:00.000Z",
-  "fileCount": 2089,
-  "totalBytes": 305985014,
+  "fileCount": 2093,
+  "totalBytes": 306035415,
   "files": [
     {
       "path": ".env.example",
@@ -278,17 +278,17 @@
     {
       "path": "canonical/fivefold-incubator/fifth-space-census-v0.json",
       "bytes": 194194,
-      "sha256": "fb30ac8dc7495a7be7f5e78597cdcf54483590c3835ab3d28affdab782ace0c2"
+      "sha256": "1b6b0f40d81e816293324e5abde6d6d0764abc1b5a96b1d12abfd900599638c7"
     },
     {
       "path": "canonical/fivefold-incubator/shadow-ladder-v0.json",
       "bytes": 3927,
-      "sha256": "0513cd169b7ae825bb6c8f06cc056c744f9fed591ccc88d1ed28185d97e29229"
+      "sha256": "a7b4f0c2ac1990eb41387eaba96f783b9dd07f7f69c6510dc53f18ae353d6f53"
     },
     {
       "path": "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
       "bytes": 12645,
-      "sha256": "edd59b6a531f13264caee32fe571a6b8d49235bc659fc31c62f6cec03f54a320"
+      "sha256": "4877dbc8c77c8892cbe56b04d1af73fc5e40daecaa98a20e7ec214fd515bf7b6"
     },
     {
       "path": "canonical/gov-210-availability-housing.json",
@@ -609,6 +609,11 @@
       "path": "docs/analysis/ORBIT_SPECTRAL_CATALOG.md",
       "bytes": 18762,
       "sha256": "1e14fb78bdb3914a0188d79dcee288377941bba04c6f79e5721f0e803d22da29"
+    },
+    {
+      "path": "docs/analysis/ch-invariant-and-phase-moment-prework.md",
+      "bytes": 12099,
+      "sha256": "9a3b45f7dd19fc364ec01c9c0643158d6b5db1976b7ef1d80bd768e654f1c09d"
     },
     {
       "path": "docs/analysis/orbit_spectral_catalog.json",
@@ -1618,7 +1623,7 @@
     {
       "path": "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
       "bytes": 66006,
-      "sha256": "d43eb15b0ad17e5c82a9bceaec619e72eb5f3683d857928b9b1fb724925228d9"
+      "sha256": "61369f9648ee472b33ec77204280a34c5e7bd3aff09efe1dfa5438dfce795841"
     },
     {
       "path": "orrery/src/generated/d4-14v14-hunt.v1.json",
@@ -1658,7 +1663,7 @@
     {
       "path": "orrery/src/generated/field-derivation-bundle.v1.json",
       "bytes": 2783,
-      "sha256": "dc4b43b9318a4c046e2390c700387ba47f00bc7ddd8732259640203d361c7415"
+      "sha256": "7234952e1793374e8c793ec5e3bdd732526a693120720c88c39b3c04f53304fc"
     },
     {
       "path": "orrery/src/generated/legal-moves.v2.json",
@@ -1693,7 +1698,7 @@
     {
       "path": "orrery/src/generated/taxonomy-read-model.v1.json",
       "bytes": 664518,
-      "sha256": "9c701daf817563873d404417abe4cb3c0a4079fdfbb3b3cd537c1002befe986a"
+      "sha256": "bae15620a9cb2c7cb12084d475498755217b608789a6e0eac80923a992dac107"
     },
     {
       "path": "orrery/src/golden-path-catalog.test.ts",
@@ -1917,8 +1922,8 @@
     },
     {
       "path": "provenance/DECISION_LEDGER.md",
-      "bytes": 470527,
-      "sha256": "4665b7807b97ec6cdff1a699210fdc6b0cb596d8bc2f093e9b47ff52a84e450f"
+      "bytes": 474072,
+      "sha256": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9"
     },
     {
       "path": "provenance/EVIDENCE_BINDING_CONVENTION.md",
@@ -2096,6 +2101,21 @@
       "sha256": "7e14cbbc680d4827a0d82eb04f3c8c25c187b73d9435fdbade143f014a406fe2"
     },
     {
+      "path": "qa/doc_ch_invariant_fence_audit.json",
+      "bytes": 9986,
+      "sha256": "732011eb7a16dc150301140c7bc0e811332893d87d08ddb01ecd25e8e0099d2a"
+    },
+    {
+      "path": "qa/doc_ch_invariant_record_receipt.json",
+      "bytes": 15940,
+      "sha256": "e0cd9725ea4fde5218a5f237613400368d961179e829f7db707445997a09d0cd"
+    },
+    {
+      "path": "qa/doc_ch_invariant_t0_receipt.json",
+      "bytes": 8831,
+      "sha256": "219b3c64cb92d176088a6d8fc8cff10f8f06189e32059b96d67857776069e9fb"
+    },
+    {
       "path": "qa/elemental-pentatonic-scale-map-validation.json",
       "bytes": 12211,
       "sha256": "00c553d70a6f2d6b0fd773899b7e8648a1e8d9a9c267fea1b7bf683da05d313b"
@@ -2113,7 +2133,7 @@
     {
       "path": "qa/fivefold-engine-promotion-evidence.json",
       "bytes": 23220,
-      "sha256": "138fdb865159b33979e20724ae38ec0668971b0595da7a44b3d98a2e9f077cf9"
+      "sha256": "2df60906b72c38b3bc4426afcbdd07d2e6c33bb1e7e89cee4115f8c7dad22234"
     },
     {
       "path": "qa/gov-208-vault-context-validation.json",
@@ -3228,7 +3248,7 @@
     {
       "path": "qa/pentatonic-binding-audit-closure.json",
       "bytes": 4552,
-      "sha256": "2909545c3fff1e3627315f3422c03d91e04070cb0618ff421703ac6f2bd467dc"
+      "sha256": "e189f4596ea540227e50f93ca3a877ce6a3e5ac87eed655bc0fc42894bb32fb6"
     },
     {
       "path": "qa/pentatonic-binding-audit-neo4j-validation.json",
@@ -3258,7 +3278,7 @@
     {
       "path": "qa/shadow-ladder-validation.json",
       "bytes": 5382,
-      "sha256": "5b2d6b00676c2f81a1615aaf1773a5d27f624126fb7fb429cb7070e1892b6c24"
+      "sha256": "2aed47ee1feccfc5decedbc51196bf1066a6144b3e9eaff5af1fc17c8b6de4bc"
     },
     {
       "path": "qa/specs/bl-011-correspondence-admission.json",

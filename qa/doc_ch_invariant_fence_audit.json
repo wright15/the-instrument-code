@@ -1,0 +1,220 @@
+{
+  "checks": {
+    "R1": {
+      "forbiddenChangedPaths": [],
+      "note": "provisional scope at authoring time; the final R1 scope is verified in qa/doc_ch_invariant_record_receipt.json",
+      "provisionalChangedPaths": [
+        "docs/analysis/ch-invariant-and-phase-moment-prework.md",
+        "qa/doc_ch_invariant_fence_audit.json",
+        "qa/doc_ch_invariant_t0_receipt.json",
+        "qa/validation-prose-consistency.json"
+      ],
+      "runtimeDiff": [],
+      "status": "PASS",
+      "unexpectedPaths": []
+    },
+    "R2": {
+      "provenanceAllMatch": true,
+      "requiredFiguresMissing": [],
+      "status": "PASS",
+      "strongerPropositionLabels": [],
+      "zeroAdmittedClaims": true
+    },
+    "R3": {
+      "fences": {
+        "1_romanNumeralLabels": {
+          "pass": true,
+          "romanLabelHits": [],
+          "romanStandaloneTokens": []
+        },
+        "2_weightsAndCHConstants": {
+          "degreeLadderUnchanged": true,
+          "guardNull": true,
+          "pass": true,
+          "runtimeModulesUnchanged": true
+        },
+        "3_symbolicFloats": {
+          "decimalLines": [
+            "### 1.1 Objects and notation",
+            "### 1.2 Exact wrap-count step law",
+            "### 1.3 Full-cycle sum",
+            "### 1.4 Orbit endpoints 36 and 41",
+            "### 1.5 Inversion reflection pairing",
+            "### 1.6 The 41@0 and 37@11 poles",
+            "### 1.7 Classification",
+            "### 2.1 Why coordinate sums do not collapse into a harmonic scalar",
+            "### 2.2 The photonic diagnostic does not supply the missing scalar",
+            "The `E = h nu` block was executed as an external boundary-conditioned diagnostic. The additive 12-TET frequency aggregate is refuted as a convergence invariant: the minimum cross-orbit spread is 15.2277001870616 Hz against a declared tolerance of 1e-9 Hz. The multiplicative step law holds on all 5,544 nodes with maximum residual 4.547473508864641e-13 Hz, and the logarithmic dual holds with maximum deviation 7.105427357601002e-15; both are within the declared diagnostic precision bounds. These are measurement readouts, not algebraic identities, and they do not define a transposition-invariant harmonic coordinate.",
+            "### 2.3 Scoped `q_v1` projection (`W_A012`)",
+            "### 2.4 Full-lattice `q_v2` projection (`W_D17`)",
+            "### 2.5 Character score and addressing convention",
+            "The degree-weighted character score is an exact integer function on all 462 masks, but it remains a stated choice. Its weighted-versus-flat rank correlation at phase 0 is 0.838874, and the seven modal ranks reproduce 1, 2, 3, 4, 8, 20, 69. Root-sorted flat `m1` drifts across phases on 462 of 462 masks, while phase-rooted indexing is invariant on 462 of 462 masks. The addressing convention is load-bearing: any future degree-weight readout must use `c_1 = phase`.",
+            "### 2.6 The global guard remains null",
+            "The repository guard at `seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json` is unchanged (`74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5`). It records `namespace: \"harmonic.C_H\"`, `status: \"unresolved\"`, `value: null`. The guard flags remain `globalCHNull: true`, `causationClaim: false`, `physicalQuantityClaim: false`, `tierClassifier: false`, and `gov517_correspondence_claimed: false`.",
+            "### 2.7 Classification",
+            "- After L36's strict focal snap, `modal_color_pass` emissions are zero; the MVP-9 section 5.1 tail-color duration row is inapplicable and must be re-authored before use.",
+            "5. The Q engine, `quintessence.py`, and `SPEC-001` section 1.3 are byte-identical and unadmitted."
+          ],
+          "pass": true,
+          "precisionBoundsDeclared": true,
+          "unmarkedDecimalLines": []
+        },
+        "4_CHNull": {
+          "flagsPresent": true,
+          "guard": {
+            "forbiddenEquivalences": [
+              "physical.C_P",
+              "semantic.C_S",
+              "court.kappa_court",
+              "physical.temperature",
+              "physical.entropy",
+              "physical.enthalpy",
+              "physical.freeEnergy"
+            ],
+            "guardLiteral": "C_H is a derived harmonic property, not a photonic measurement, not C_P, not C_S, not kappa_court, and not a thermodynamic quantity: not temperature, entropy, enthalpy, or free energy.",
+            "namespace": "harmonic.C_H",
+            "status": "unresolved",
+            "symbol": "C_H",
+            "value": null
+          },
+          "pass": true
+        },
+        "5_QEngineSpecUntouched": {
+          "pass": true,
+          "pins": [
+            {
+              "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+              "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+              "name": "guard",
+              "pass": true
+            },
+            {
+              "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+              "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+              "name": "qEngine",
+              "pass": true
+            },
+            {
+              "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+              "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+              "name": "quintessence",
+              "pass": true
+            },
+            {
+              "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+              "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+              "name": "spec001",
+              "pass": true
+            },
+            {
+              "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+              "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+              "name": "degreeLadder",
+              "pass": true
+            }
+          ],
+          "qEngineUnadmitted": true
+        },
+        "6_HypothesisTags": {
+          "pass": true,
+          "tagsPresent": true
+        },
+        "7_ZeroLLMCallsDeterminism": {
+          "failureQuiet": true,
+          "llmCalls": 0,
+          "pass": true
+        },
+        "8_DegreesAndVocabulary": {
+          "noteUsesContainment": true,
+          "noteUsesStride": true,
+          "pass": true,
+          "singleBranch": true,
+          "tonalNameHits": []
+        }
+      },
+      "status": "PASS"
+    }
+  },
+  "directive": "DOC-CH-INVARIANT-RECORD-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; R1 amended with the 11-file ledger cascade)",
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "note": {
+    "bytes": 12099,
+    "path": "docs/analysis/ch-invariant-and-phase-moment-prework.md",
+    "sha256": "9a3b45f7dd19fc364ec01c9c0643158d6b5db1976b7ef1d80bd768e654f1c09d"
+  },
+  "predeclaration": {
+    "path": "qa/doc_ch_invariant_t0_receipt.json",
+    "predeclarationHash": "c24047300a493e9d8c9d674dab6685f067b0931e9da6b6c8dcd9a469d2b76708",
+    "recomputedPredeclarationHash": "c24047300a493e9d8c9d674dab6685f067b0931e9da6b6c8dcd9a469d2b76708",
+    "sha256": "219b3c64cb92d176088a6d8fc8cff10f8f06189e32059b96d67857776069e9fb"
+  },
+  "proseScopeAudit": {
+    "inheritedL36ViolationFiles": [
+      "scrum/plan/mvp8-7-kernel-melody-closing-report.md",
+      "scrum/plan/mvp8-7-kernel-melody-dir-1.md"
+    ],
+    "l37AuthoredViolations": [],
+    "note": "the opening L36 tree already carried these violations; the L37 note contributes none and the L37 diff does not touch the affected files",
+    "reportPath": "qa/validation-prose-consistency.json",
+    "verdict": "FAIL",
+    "violationCount": 11
+  },
+  "provenanceInputs": [
+    {
+      "actualSha256": "9de35161675a6e30bfb57ba20051a35eeee2d94f3490086815a276476ffee776",
+      "expectedSha256": "9de35161675a6e30bfb57ba20051a35eeee2d94f3490086815a276476ffee776",
+      "match": true,
+      "path": "task-0/ch_invariant_task_0_receipt.json",
+      "presentInNote": true
+    },
+    {
+      "actualSha256": "d49bb824bd375cee4460b914fa37c4c8c2549fcdd536ddfdfb5a4f5d8c2a1e3d",
+      "expectedSha256": "d49bb824bd375cee4460b914fa37c4c8c2549fcdd536ddfdfb5a4f5d8c2a1e3d",
+      "match": true,
+      "path": "task-a/ch_invariant_task_a_receipt.json",
+      "presentInNote": true
+    },
+    {
+      "actualSha256": "bec238866ef1529a8772b945c85135260794cd939148f91edd97d81a18b97181",
+      "expectedSha256": "bec238866ef1529a8772b945c85135260794cd939148f91edd97d81a18b97181",
+      "match": true,
+      "path": "task-b/ch_invariant_task_b_receipt.json",
+      "presentInNote": true
+    },
+    {
+      "actualSha256": "95ab118f9156bea4dc12f9b501f6ea81cd4d61b3f605fd11adfe1c73a4d01e67",
+      "expectedSha256": "95ab118f9156bea4dc12f9b501f6ea81cd4d61b3f605fd11adfe1c73a4d01e67",
+      "match": true,
+      "path": "task-c/ch_invariant_fence_audit.json",
+      "presentInNote": true
+    },
+    {
+      "actualSha256": "36f7f995c93612f3e740ed96b6727149f2ca18e5d3ae9cf584c100c359915281",
+      "expectedSha256": "36f7f995c93612f3e740ed96b6727149f2ca18e5d3ae9cf584c100c359915281",
+      "match": true,
+      "path": "task-c/ch-invariant-prework-note.md",
+      "presentInNote": true
+    },
+    {
+      "actualSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+      "expectedSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+      "match": true,
+      "path": "task-a/reproduction/run_1.json",
+      "presentInNote": true
+    }
+  ],
+  "repoWrites": 3,
+  "schemaVersion": "governed-loop.doc-ch-invariant-fence-audit.v1",
+  "status": "COMPLETE",
+  "stopRulesTriggered": [],
+  "task": "A"
+}

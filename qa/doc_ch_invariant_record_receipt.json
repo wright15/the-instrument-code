@@ -1,0 +1,402 @@
+{
+  "authorization": {
+    "D1": "confirmed: land the verified readout as documentation-only L37",
+    "D2": "confirmed: base L36 51ac1ef, review branch, no push, no tag",
+    "D3": "confirmed: zero runtime changes; compression guard untouched",
+    "D4": "confirmed: five-proposition vocabulary; zero formally admitted claims",
+    "D5": "confirmed: no human WAV ear gate; zero audio rendered or modified",
+    "R1Amendment": "confirmed: 11-file ledger-binding cascade included"
+  },
+  "base": {
+    "branch": "doc-ch-invariant-record",
+    "head": "51ac1efecdc7b33b3ec87190cf324cfedbe8354d",
+    "mainUnchanged": true,
+    "push": false,
+    "tag": false
+  },
+  "cascade": {
+    "newLedgerSha256": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9",
+    "outputs": [
+      {
+        "allowedBindingPaths": 2,
+        "differingPathCount": 2,
+        "newLedgerOccurrencesAfter": 1,
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "postBytes": 194194,
+        "postSha256": "1b6b0f40d81e816293324e5abde6d6d0764abc1b5a96b1d12abfd900599638c7",
+        "preBytes": 194194,
+        "preSha256": "fb30ac8dc7495a7be7f5e78597cdcf54483590c3835ab3d28affdab782ace0c2",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 1
+      },
+      {
+        "allowedBindingPaths": 2,
+        "differingPathCount": 2,
+        "newLedgerOccurrencesAfter": 1,
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "postBytes": 3927,
+        "postSha256": "a7b4f0c2ac1990eb41387eaba96f783b9dd07f7f69c6510dc53f18ae353d6f53",
+        "preBytes": 3927,
+        "preSha256": "0513cd169b7ae825bb6c8f06cc056c744f9fed591ccc88d1ed28185d97e29229",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 1
+      },
+      {
+        "allowedBindingPaths": 2,
+        "differingPathCount": 2,
+        "newLedgerOccurrencesAfter": 1,
+        "normalizedEqual": true,
+        "path": "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "postBytes": 12645,
+        "postSha256": "4877dbc8c77c8892cbe56b04d1af73fc5e40daecaa98a20e7ec214fd515bf7b6",
+        "preBytes": 12645,
+        "preSha256": "edd59b6a531f13264caee32fe571a6b8d49235bc659fc31c62f6cec03f54a320",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 1
+      },
+      {
+        "allowedBindingPaths": 3,
+        "differingPathCount": 3,
+        "newLedgerOccurrencesAfter": 2,
+        "normalizedEqual": true,
+        "path": "qa/pentatonic-binding-audit-closure.json",
+        "postBytes": 4552,
+        "postSha256": "e189f4596ea540227e50f93ca3a877ce6a3e5ac87eed655bc0fc42894bb32fb6",
+        "preBytes": 4552,
+        "preSha256": "2909545c3fff1e3627315f3422c03d91e04070cb0618ff421703ac6f2bd467dc",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 2
+      },
+      {
+        "allowedBindingPaths": 4,
+        "differingPathCount": 4,
+        "newLedgerOccurrencesAfter": 3,
+        "normalizedEqual": true,
+        "path": "qa/fivefold-engine-promotion-evidence.json",
+        "postBytes": 23220,
+        "postSha256": "2df60906b72c38b3bc4426afcbdd07d2e6c33bb1e7e89cee4115f8c7dad22234",
+        "preBytes": 23220,
+        "preSha256": "138fdb865159b33979e20724ae38ec0668971b0595da7a44b3d98a2e9f077cf9",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 3
+      },
+      {
+        "allowedBindingPaths": 5,
+        "differingPathCount": 5,
+        "newLedgerOccurrencesAfter": 0,
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/field-derivation-bundle.v1.json",
+        "postBytes": 2783,
+        "postSha256": "7234952e1793374e8c793ec5e3bdd732526a693120720c88c39b3c04f53304fc",
+        "preBytes": 2783,
+        "preSha256": "dc4b43b9318a4c046e2390c700387ba47f00bc7ddd8732259640203d361c7415",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 0
+      },
+      {
+        "allowedBindingPaths": 5,
+        "differingPathCount": 5,
+        "newLedgerOccurrencesAfter": 0,
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/taxonomy-read-model.v1.json",
+        "postBytes": 664518,
+        "postSha256": "bae15620a9cb2c7cb12084d475498755217b608789a6e0eac80923a992dac107",
+        "preBytes": 664518,
+        "preSha256": "9c701daf817563873d404417abe4cb3c0a4079fdfbb3b3cd537c1002befe986a",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 0
+      },
+      {
+        "allowedBindingPaths": 4,
+        "differingPathCount": 4,
+        "newLedgerOccurrencesAfter": 0,
+        "normalizedEqual": true,
+        "path": "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+        "postBytes": 66006,
+        "postSha256": "61369f9648ee472b33ec77204280a34c5e7bd3aff09efe1dfa5438dfce795841",
+        "preBytes": 66006,
+        "preSha256": "d43eb15b0ad17e5c82a9bceaec619e72eb5f3683d857928b9b1fb724925228d9",
+        "semanticDrift": [],
+        "staleLedgerOccurrencesAfter": 0,
+        "staleLedgerOccurrencesBefore": 0
+      }
+    ],
+    "scripts": [
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-fifth-space-census.py",
+        "tail": [
+          "{\"candidateFingerprint\": \"bb67f22a9e7c992799cb399959ab2a60589faca7493e29a9dbda472c5e8d4069\", \"candidateId\": \"FIFTH_SPACE_CENSUS_v0\", \"records\": 462, \"verdict\": \"confirmed\"}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-shadow-ladder.py",
+        "tail": [
+          "{\"candidateFingerprint\": \"bac6c5938367716c948db2732bd3daa146da7003707c7a8ce05dcdaab1b92995\", \"candidateId\": \"SHADOW_LADDER_v0\", \"records\": 10}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-twin-hub-convergence.py",
+        "tail": [
+          "{\"candidateFingerprint\": \"678f9822da004cf78d9630158c8ee379a6a6eed169fe699c80986858602a222d\", \"candidateId\": \"TWIN_HUB_CONVERGENCE_v0\", \"verdict\": \"confirmed\"}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-pentatonic-binding-audit-closure.mjs",
+        "tail": [
+          "  \"reportFingerprint\": \"a274b02fb49f293f5214952ebc645b8e9af676ad37aac907a56c6dae59b719a1\"",
+          "}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/build-fivefold-engine-promotion-evidence.py",
+        "tail": [
+          "{\"evidenceFingerprint\": \"b8e4777f2ddb9e7a4a881028f53bd3b0a5b1a819add266cbd268c122d1241f75\", \"evidenceId\": \"fivefold-engine-promotion-evidence-v1\", \"exclusionEvidenceCount\": 11, \"itemEvidenceCount\": 10, \"verdict\": \"PASS\"}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-taxonomy-read-model.mjs",
+        "tail": [
+          "{\"bundleId\":\"TAXONOMY_READ_MODEL_v1\",\"recordCount\":462,\"stale\":false}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-d-tier-taxonomy-dataset.mjs",
+        "tail": [
+          "{\"datasetId\":\"D_TIER_TAXONOMY_DATASET_v1\",\"recordCount\":175,\"stale\":false}"
+        ]
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-field-derivation-bundle.mjs",
+        "tail": [
+          "{\"bundleId\":\"FIELD_DERIVATION_OBS014_015_016_v1\",\"bundleFingerprint\":\"cccd9f21d1e7a7eba75beb73d412d12c6008cd2a7bc4d97f8095382c173a7d3d\",\"observations\":3}"
+        ]
+      }
+    ],
+    "semanticInvariancePass": true,
+    "staleLedgerSha256": "70a14ff39640127ca1306be86f37dd6e89d23db8bf4116354dd6d9537fd5e7ba"
+  },
+  "checks": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS"
+  },
+  "closure": {
+    "manifestAfterRecord": {
+      "checksumsSha256": "4483855e5b2ce3db82fafd90bf82cc6aa55800122068e7677e10c86744dbbb57",
+      "fileCount": 2093,
+      "sha256": "4cb0ae88bf5e0021183faaba5a5577c01555eb352b5c934a118b999531ce8b73",
+      "totalBytes": 306034434
+    },
+    "manifestBeforeRecord": {
+      "checksumsSha256": "e460b45a0982e93c90e563935d84687b5561352f21182f31732b4af0951b7a1b",
+      "fileCount": 2092,
+      "sha256": "f4f12e57a2fab5582c16490b5234e8498baf1e6ddf50cf5058bf70e1b39336c6",
+      "totalBytes": 306019475
+    },
+    "manifestCheck": {
+      "exit": 0,
+      "pass": true,
+      "tail": [
+        "  \"fileCount\": 2093,",
+        "  \"totalBytes\": 306034434",
+        "}"
+      ]
+    },
+    "prose": {
+      "committedReportNote": "the tracked opening report was restored because the 11 violations are inherited from the L36 tree; the L37 note contributes none and the run evidence is preserved in this receipt and the scratch saved report",
+      "committedReportSha256": "aa47c19800737d31f3ef9f4030d651c7b02a14f9e0f6b354d7462ffbbcacee86",
+      "inheritedFiles": [
+        "scrum/plan/mvp8-7-kernel-melody-closing-report.md",
+        "scrum/plan/mvp8-7-kernel-melody-dir-1.md"
+      ],
+      "l37AuthoredViolations": [],
+      "runReportBytes": 106876,
+      "runReportSha256": "c12b8fc15482eb0e0f351a893abe4571875138d7961c1a3bd90da059c7b88831",
+      "savedRunReport": "l37_landing/validation-prose-consistency.run.json",
+      "verdict": "FAIL",
+      "violationCount": 11
+    },
+    "release": {
+      "checksFailed": 0,
+      "checksPassed": 418,
+      "exit": 0,
+      "releaseId": "seven-governors-integrated-1.9.0",
+      "reportSha256": "b2c339e54ad98bdbca2fc831fc1ac34a8a3b10043ecc85db290582d42a0efc6f",
+      "tail": [
+        "      \"name\": \"required file: scripts/build-bestiary.mjs\",",
+        "      \"status\": \"PASS\",",
+        "      \"diagnostic\": 33109",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "verdict": "PASS"
+    },
+    "releaseFinal": {
+      "checksFailed": 0,
+      "checksPassed": 418,
+      "exit": 0,
+      "releaseId": "seven-governors-integrated-1.9.0",
+      "reportSha256": "2f75c95091b159fac2fa5c668a4f72b93a6801ef76de143c5317b886e9c10a93",
+      "tail": [
+        "      \"name\": \"required file: scripts/build-bestiary.mjs\",",
+        "      \"status\": \"PASS\",",
+        "      \"diagnostic\": 33109",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "verdict": "PASS"
+    },
+    "shadowLadderValidation": {
+      "differingPathCount": 4,
+      "hashOnlyDiffs": true,
+      "postChecksFailed": 0,
+      "postVerdict": "PASS",
+      "preVerdict": "PASS",
+      "semanticDrift": []
+    }
+  },
+  "commit": {
+    "branch": "doc-ch-invariant-record",
+    "mainMutation": false,
+    "message": "docs(l37): record ch-invariant and phase-moment prework analysis",
+    "push": false,
+    "singleCommit": true,
+    "tag": false
+  },
+  "diffScope": {
+    "changedCount": 17,
+    "changedPaths": [
+      "CHECKSUMS.sha256",
+      "MANIFEST.json",
+      "canonical/fivefold-incubator/fifth-space-census-v0.json",
+      "canonical/fivefold-incubator/shadow-ladder-v0.json",
+      "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+      "docs/analysis/ch-invariant-and-phase-moment-prework.md",
+      "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+      "orrery/src/generated/field-derivation-bundle.v1.json",
+      "orrery/src/generated/taxonomy-read-model.v1.json",
+      "provenance/DECISION_LEDGER.md",
+      "qa/doc_ch_invariant_fence_audit.json",
+      "qa/doc_ch_invariant_record_receipt.json",
+      "qa/doc_ch_invariant_t0_receipt.json",
+      "qa/fivefold-engine-promotion-evidence.json",
+      "qa/integrated-release-validation.json",
+      "qa/pentatonic-binding-audit-closure.json",
+      "qa/shadow-ladder-validation.json"
+    ],
+    "forbidden": [],
+    "pass": true,
+    "runtimeDiff": [],
+    "unexpected": []
+  },
+  "directive": "DOC-CH-INVARIANT-RECORD-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D5 confirmed; R1 amended with the 11-file ledger cascade)",
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "ledger": {
+    "afterBytes": 474072,
+    "afterLines": 4662,
+    "afterSha256": "85327884daf6bef6de8e16247da7a217c98f0b370349877fe0bad201e037f4b9",
+    "beforeBytes": 470527,
+    "beforeSha256": "4665b7807b97ec6cdff1a699210fdc6b0cb596d8bc2f093e9b47ff52a84e450f",
+    "entryOccurrences": 1,
+    "prefixIdentity": true
+  },
+  "llmCalls": 0,
+  "provenance": {
+    "fenceAudit": {
+      "path": "qa/doc_ch_invariant_fence_audit.json",
+      "sha256": "732011eb7a16dc150301140c7bc0e811332893d87d08ddb01ecd25e8e0099d2a"
+    },
+    "note": {
+      "path": "docs/analysis/ch-invariant-and-phase-moment-prework.md",
+      "sha256": "9a3b45f7dd19fc364ec01c9c0643158d6b5db1976b7ef1d80bd768e654f1c09d"
+    },
+    "scratchReceipts": [
+      {
+        "actualSha256": "9de35161675a6e30bfb57ba20051a35eeee2d94f3490086815a276476ffee776",
+        "expectedSha256": "9de35161675a6e30bfb57ba20051a35eeee2d94f3490086815a276476ffee776",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-0/ch_invariant_task_0_receipt.json"
+      },
+      {
+        "actualSha256": "d49bb824bd375cee4460b914fa37c4c8c2549fcdd536ddfdfb5a4f5d8c2a1e3d",
+        "expectedSha256": "d49bb824bd375cee4460b914fa37c4c8c2549fcdd536ddfdfb5a4f5d8c2a1e3d",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-a/ch_invariant_task_a_receipt.json"
+      },
+      {
+        "actualSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+        "expectedSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-a/reproduction/run_1.json"
+      },
+      {
+        "actualSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+        "expectedSha256": "f12f2faadc6febe1d336cfaa02bd42168daa97ab235e53dfffbb37e687524cc4",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-a/reproduction/run_2.json"
+      },
+      {
+        "actualSha256": "bec238866ef1529a8772b945c85135260794cd939148f91edd97d81a18b97181",
+        "expectedSha256": "bec238866ef1529a8772b945c85135260794cd939148f91edd97d81a18b97181",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-b/ch_invariant_task_b_receipt.json"
+      },
+      {
+        "actualSha256": "95ab118f9156bea4dc12f9b501f6ea81cd4d61b3f605fd11adfe1c73a4d01e67",
+        "expectedSha256": "95ab118f9156bea4dc12f9b501f6ea81cd4d61b3f605fd11adfe1c73a4d01e67",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-c/ch_invariant_fence_audit.json"
+      },
+      {
+        "actualSha256": "36f7f995c93612f3e740ed96b6727149f2ca18e5d3ae9cf584c100c359915281",
+        "expectedSha256": "36f7f995c93612f3e740ed96b6727149f2ca18e5d3ae9cf584c100c359915281",
+        "match": true,
+        "path": "/home/erick/workspace/scratch-governed-loop-run/ch_invariant_prework/task-c/ch-invariant-prework-note.md"
+      }
+    ],
+    "task0": {
+      "path": "qa/doc_ch_invariant_t0_receipt.json",
+      "sha256": "219b3c64cb92d176088a6d8fc8cff10f8f06189e32059b96d67857776069e9fb"
+    }
+  },
+  "repoWrites": 18,
+  "schemaVersion": "governed-loop.doc-ch-invariant-record-receipt.v1",
+  "status": "COMPLETE",
+  "stopRulesTriggered": [],
+  "task": "B"
+}
