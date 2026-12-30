@@ -206,3 +206,19 @@ TeleologyView(w)` — not a runtime contract.
 7. **Release identity** — admission records use release identity 1.7.0; the
    release-number rollout (package/release.json/README literals) is a
    separate release-management story.
+
+---
+
+## Companion synthesis record
+
+`docs/specs/seven-ontology-five-teleology-architecture-v0.1.0.md`
+(`SEVEN-ONTOLOGY-FIVE-TELEOLOGY-V0.1.0`, manifest-bound draft) synthesizes the
+Dual-Core distinction above with the landed governed-loop observatory:
+`L36` phase-rooted `c_1 = phase` focal snapping in
+`tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py`, `L37` pitch-class
+coordinate conservation on the `5,544` lifted nodes
+(`docs/analysis/ch-invariant-and-phase-moment-prework.md`), and `L38` closed-compute
+integer temporal governance in
+`tools/governed-loop/node-observatory/mvp9_temporal.py`. The synthesis is
+documentation only: it admits nothing, amends no layer above, and leaves
+`harmonic.C_H` unresolved (`value: null`).
