@@ -112,6 +112,24 @@ import {
 } from "./moves";
 import { LOCAL_OBJECTIVE_IDS, newlyCompletedObjectiveIds, scoreObjectives } from "./objectives";
 import { GOVERNOR_META, TIERS, TIER_META, formatRatio, type OrreryNode } from "./types";
+import {
+  TEMPORAL_BENCHMARK_KEYS,
+  TEMPORAL_OBSERVATORY_BUNDLE,
+  allTemporalMaskRecords,
+  compileRouteTemporalSchedule,
+  encodeTemporalMidi,
+  liftNodeSchedule,
+  parseTemporalObservatory,
+  routeHopsFromAnchors,
+  type TemporalBenchmarkKey,
+  type TemporalMaskRecord,
+  type TemporalObservatoryBundle,
+  type TemporalSchedule,
+} from "./temporal-observatory";
+import {
+  TemporalObservatoryAudioPlayer,
+  createSharedAudioRuntime,
+} from "./temporal-observatory-audio";
 import "./style.css";
 
 function requiredElement<Element extends HTMLElement>(selector: string): Element {
@@ -252,6 +270,26 @@ const photonicDisclaimer = requiredElement<HTMLElement>("#photonic-disclaimer");
 const photonicVariant = requiredElement<HTMLSelectElement>("#photonic-variant");
 const photonicChannelStatus = requiredElement<HTMLElement>("#photonic-channel-status");
 const photonicList = requiredElement<HTMLElement>("#photonic-list");
+const temporalAuthorityNote = requiredElement<HTMLElement>("#temporal-observatory-authority-note");
+const temporalStateSelect = requiredElement<HTMLSelectElement>("#temporal-observatory-state");
+const temporalPhaseSelect = requiredElement<HTMLSelectElement>("#temporal-observatory-phase");
+const temporalKSelect = requiredElement<HTMLSelectElement>("#temporal-observatory-k");
+const temporalBenchmarkSelect = requiredElement<HTMLSelectElement>("#temporal-observatory-benchmark");
+const temporalPlayButton = requiredElement<HTMLButtonElement>("#temporal-observatory-play");
+const temporalStopButton = requiredElement<HTMLButtonElement>("#temporal-observatory-stop");
+const temporalReplayRouteButton = requiredElement<HTMLButtonElement>("#temporal-observatory-replay-route");
+const temporalPlayBenchmarkButton = requiredElement<HTMLButtonElement>("#temporal-observatory-play-benchmark");
+const temporalExportMidiButton = requiredElement<HTMLButtonElement>("#temporal-observatory-export-midi");
+const temporalStatus = requiredElement<HTMLElement>("#temporal-observatory-status");
+const temporalNode = requiredElement<HTMLElement>("#temporal-observatory-node");
+const temporalDwellDuration = requiredElement<HTMLElement>("#temporal-observatory-dwell-duration");
+const temporalSingleton = requiredElement<HTMLElement>("#temporal-observatory-singleton");
+const temporalTransitDuration = requiredElement<HTMLElement>("#temporal-observatory-transit-duration");
+const temporalDwellMeter = requiredElement<HTMLElement>("#temporal-observatory-dwell-meter");
+const temporalTransitMeters = requiredElement<HTMLElement>("#temporal-observatory-transit-meters");
+const temporalFocalClass = requiredElement<HTMLElement>("#temporal-observatory-focal-class");
+const temporalMirror = requiredElement<HTMLElement>("#temporal-observatory-mirror");
+const temporalPlaybackStatus = requiredElement<HTMLElement>("#temporal-observatory-playback-status");
 
 let scene: OrreryScene | undefined;
 let session: OrrerySession | undefined;
@@ -265,9 +303,23 @@ let evidenceBundleNotice: string | undefined;
 let selectedTaxonomyRecord: TaxonomyRecord | null = null;
 type DerivedPathSearch = Extract<DerivedPathSearchResult, { kind: "ok" }>;
 let derivedPathSearch: DerivedPathSearch | null = null;
+let temporalBundle: TemporalObservatoryBundle | null = null;
+let temporalSelectedMask: TemporalMaskRecord | null = null;
+let temporalLastSchedule: TemporalSchedule | null = null;
+let temporalLastScheduleName = "temporal-observatory";
 const anchorButtons = new Map<number, HTMLButtonElement>();
 const courtButtons = new Map<CourtPosition, HTMLButtonElement>();
-const audioEngine = new OrreryAudioEngine();
+const sharedAudio = createSharedAudioRuntime();
+const audioEngine = new OrreryAudioEngine(sharedAudio.runtime);
+const temporalAudioPlayer = new TemporalObservatoryAudioPlayer({
+  getContext: () => sharedAudio.getContext(),
+  getOutputState: () => audioEngine.snapshot(),
+  stopLegacyPlayback: stopLegacyPlaybackForTemporal,
+  onDetail: (detail) => {
+    temporalPlaybackStatus.textContent = detail;
+    syncTemporalControls();
+  },
+});
 const localObjectiveIds = new Set<string>(LOCAL_OBJECTIVE_IDS);
 
 const HARMONY_SIZE_STORAGE_KEY = "seven-governors.harmonic-orrery.harmony-size";
@@ -332,6 +384,7 @@ function selectedHarmonySize(): ChordSize {
 }
 
 function startHarmonyProgression(seed?: number): void {
+  stopGovernedForLegacy();
   const plan = audioEngine.startProgression({ steps: 8, chordSize: selectedHarmonySize(), seed });
   harmonyEnabled = plan.length > 0;
   renderHarmonyReadout(plan);
@@ -445,9 +498,16 @@ function resetLocalOrrery(): void {
   const source = session.source;
   const result = resetOrrerySession(progressStorage, source);
   session = result.session;
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  }
+  temporalSelectedMask = null;
+  temporalLastSchedule = null;
   audioEngine.clearSelection();
   harmonyEnabled = false;
   renderHarmonyReadout([]);
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
   updateAnchorUrl(null);
   clearInspector();
   clearScenePresentation();
@@ -554,6 +614,11 @@ function renderAudioState(state: AudioEngineState): void {
   audioStatus.dataset.state = state.readiness;
   syncHarmonyControls(state);
   syncReplayControls();
+  if ((state.visualOnly || state.transport !== "playing") && temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  } else {
+    temporalAudioPlayer.applyOutputState();
+  }
 }
 
 function renderAudioPalette(selection: AudioSelection): void {
@@ -597,6 +662,329 @@ function syncReplayControls(): void {
   if (!soundReady) {
     replayStatus.textContent = "Enable & play sound to replay paths.";
   }
+  syncTemporalControls();
+}
+
+function stopLegacyPlaybackForTemporal(): void {
+  audioEngine.clearSelection();
+  harmonyEnabled = false;
+  renderHarmonyReadout([]);
+  if (session && session.selectedAnchorId !== null) {
+    const node = nodesById.get(session.selectedAnchorId);
+    if (node) {
+      audioEngine.select(node, session.courtPresentationPosition, false);
+    }
+  }
+}
+
+function syncTemporalControls(): void {
+  const audio = audioEngine.snapshot();
+  const soundReady = audio.transport === "playing" && !audio.visualOnly;
+  const hasMask = temporalSelectedMask !== null && temporalBundle !== null;
+  const hasRoute = Boolean(session && legalMoveCatalog && session.modalRoute.moveIds.length > 0);
+  temporalPlayButton.disabled = !hasMask;
+  temporalStopButton.disabled = !temporalAudioPlayer.isPlaying();
+  temporalReplayRouteButton.disabled = !temporalBundle || !soundReady || !hasRoute;
+  temporalPlayBenchmarkButton.disabled = !temporalBundle || !soundReady;
+  const exportReady = temporalSelectedMask !== null
+    ? temporalSelectedMask.playable
+    : temporalBundle !== null;
+  temporalExportMidiButton.disabled = !temporalBundle || !exportReady;
+}
+
+function stopTemporalPlayback(notice?: string): void {
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  }
+  if (notice !== undefined) {
+    temporalPlaybackStatus.textContent = notice;
+  }
+  syncTemporalControls();
+}
+
+function displayNameForStateId(stateId: number): string | null {
+  const anchorName = nodesById.get(stateId)?.state.name;
+  if (anchorName) return anchorName;
+  const taxonomyRecord = taxonomyView.model?.records.find((record) => record.stateId === stateId);
+  return taxonomyRecord?.name ?? null;
+}
+
+function scheduleForSelectedTemporalMask(): TemporalSchedule | null {
+  if (!temporalBundle || !temporalSelectedMask || !temporalSelectedMask.playable) return null;
+  const phaseValue = Number(temporalPhaseSelect.value);
+  const kValue = Number(temporalKSelect.value);
+  const phase = Number.isInteger(phaseValue) ? phaseValue : 0;
+  const k = Number.isInteger(kValue) ? kValue : 12;
+  return liftNodeSchedule(temporalSelectedMask.stateId, phase, k, 0, {
+    label: `l42-${temporalSelectedMask.stateId}@${phase}-k${k}`,
+  });
+}
+
+function renderTemporalObservatoryReadout(): void {
+  if (!temporalBundle) {
+    temporalNode.textContent = "unavailable / incompatible";
+    temporalDwellDuration.textContent = "-";
+    temporalSingleton.textContent = "-";
+    temporalTransitDuration.textContent = "-";
+    temporalDwellMeter.textContent = "-";
+    temporalTransitMeters.textContent = "-";
+    temporalFocalClass.textContent = "-";
+    temporalMirror.textContent = "-";
+    temporalStatus.textContent = "Temporal observatory data is unavailable or incompatible. No nearby record is substituted.";
+    temporalPlaybackStatus.textContent = "Read-only tempo map unavailable";
+    return;
+  }
+  const mask = temporalSelectedMask;
+  if (!mask) {
+    temporalNode.textContent = "-";
+    temporalDwellDuration.textContent = "-";
+    temporalSingleton.textContent = "-";
+    temporalTransitDuration.textContent = "-";
+    temporalDwellMeter.textContent = "-";
+    temporalTransitMeters.textContent = "-";
+    temporalFocalClass.textContent = "-";
+    temporalMirror.textContent = "-";
+    temporalStatus.textContent = "Select an anchor or taxonomy state to inspect its L40–L41 rhythmic signature.";
+    temporalPlaybackStatus.textContent = "Read-only tempo map pending";
+    return;
+  }
+  const phaseValue = Number(temporalPhaseSelect.value);
+  const phase = Number.isInteger(phaseValue) ? phaseValue : 0;
+  temporalStateSelect.value = String(mask.stateId);
+  temporalNode.textContent = `${mask.stateId}@${phase} / ${mask.role} / ${mask.office ?? "office withheld"}${mask.playable ? "" : " / boundary (playback withheld)"}`;
+  temporalDwellDuration.textContent = `[${mask.dwellDuration.join(", ")}] (sum ${mask.dwellDuration.reduce((sum, value) => sum + value, 0)})`;
+  temporalSingleton.textContent = mask.isDwellSingleton
+    ? `1 of 462 singleton / transit cluster of ${mask.transitClusterSize}`
+    : `cluster of ${mask.dwellClusterSize} / transit cluster of ${mask.transitClusterSize}`;
+  temporalTransitDuration.textContent = `[${mask.transitDuration.join(", ")}] (sum ${mask.transitDuration.reduce((sum, value) => sum + value, 0)})`;
+  temporalDwellMeter.textContent = `12/8 ${mask.dwellMeter.accentGroupCount} x ${mask.dwellMeter.accentSubdivisionTicks} / K=8 4/4 ${mask.dwellK8Meter.accentGroupCount} x ${mask.dwellK8Meter.accentSubdivisionTicks} / K=16 8/4 ${mask.dwellK16Meter.accentGroupCount} x ${mask.dwellK16Meter.accentSubdivisionTicks}`;
+  temporalTransitMeters.textContent = `K=5 ${mask.transitMeter.meter} ${mask.transitMeter.accentGroupCount} x ${mask.transitMeter.accentSubdivisionTicks} / K=6 ${mask.transitK6Meter.meter} ${mask.transitK6Meter.accentGroupCount} x ${mask.transitK6Meter.accentSubdivisionTicks} / legacy ${mask.transitLegacyMeter.meter} ${mask.transitLegacyMeter.accentGroupCount} x ${mask.transitLegacyMeter.accentSubdivisionTicks}`;
+  temporalFocalClass.textContent = `${mask.focalSetClass} / ${mask.focalSelectionMode}`;
+  const mirrorRecord = temporalBundle.masks[String(mask.i0MirrorMask)];
+  const mirrorName = displayNameForStateId(mask.i0MirrorMask);
+  temporalMirror.textContent = mask.i0MirrorMask === mask.stateId
+    ? `${mask.i0MirrorMask}${mirrorName ? ` ${mirrorName}` : ""} / achiral self-mirror`
+    : `${mask.i0MirrorMask}${mirrorName ? ` ${mirrorName}` : ""} / ${mirrorRecord?.chirality ?? "chiral"} partner`;
+  if (!mask.playable) {
+    temporalLastSchedule = null;
+    temporalLastScheduleName = `boundary-${mask.stateId}@${phase}`;
+    if (!temporalAudioPlayer.isPlaying()) {
+      temporalPlaybackStatus.textContent = `Boundary state ${mask.stateId}@${phase}: office withheld; governed playback fails closed.`;
+    }
+    temporalStatus.textContent = `Boundary state ${mask.stateId}@${phase} is withheld (no office palette). Rhythmic taxonomy is displayed read-only; playback fails closed.`;
+    return;
+  }
+  const schedule = scheduleForSelectedTemporalMask();
+  if (!schedule) {
+    temporalLastSchedule = null;
+    return;
+  }
+  temporalLastSchedule = schedule;
+  temporalLastScheduleName = `l42-${mask.stateId}@${phase}-k${schedule.bars[0].k}`;
+  if (!temporalAudioPlayer.isPlaying()) {
+    const bar = schedule.bars[0];
+    temporalPlaybackStatus.textContent = `${mask.stateId}@${phase} / K=${bar.k} / ${bar.meter.meter} / ${bar.durationTicks} ticks / ${bar.durationMs} ms / 12-phase lift ready`;
+  }
+  temporalStatus.textContent = `Ready: ${mask.stateId}@${phase} / ${mask.role} / ${mask.office ?? "office withheld"}. Governed groove and .mid export use the lifted L41 integer schedule.`;
+}
+
+function setTemporalSelectedMask(maskId: number): void {
+  if (!temporalBundle) return;
+  const record = temporalBundle.masks[String(maskId)] ?? null;
+  temporalSelectedMask = record;
+  if (record) {
+    temporalStateSelect.value = String(record.stateId);
+  }
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
+}
+
+function initializeTemporalObservatory(): void {
+  try {
+    temporalBundle = parseTemporalObservatory(TEMPORAL_OBSERVATORY_BUNDLE);
+  } catch {
+    temporalBundle = null;
+  }
+  if (!temporalBundle) {
+    temporalAuthorityNote.textContent = "Temporal observatory data is unavailable or incompatible. No nearby record is substituted.";
+    temporalStateSelect.replaceChildren();
+    temporalPhaseSelect.replaceChildren();
+    temporalKSelect.replaceChildren();
+    temporalBenchmarkSelect.replaceChildren();
+    temporalSelectedMask = null;
+    temporalLastSchedule = null;
+    renderTemporalObservatoryReadout();
+    syncTemporalControls();
+    return;
+  }
+  temporalAuthorityNote.textContent = `${temporalBundle.authorityBoundary} / authored presentation / harmonic.C_H remains unresolved (null). ${temporalBundle.authorityNote}`;
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "— choose a state —";
+  temporalStateSelect.replaceChildren(
+    placeholder,
+    ...allTemporalMaskRecords().map((mask) => {
+      const option = document.createElement("option");
+      option.value = String(mask.stateId);
+      option.textContent = `${mask.stateId} / ${mask.role} / ${mask.office ?? "office withheld"}`;
+      return option;
+    }),
+  );
+  temporalPhaseSelect.replaceChildren(
+    ...Array.from({ length: 12 }, (_, phase) => {
+      const option = document.createElement("option");
+      option.value = String(phase);
+      option.textContent = `phase ${phase}`;
+      return option;
+    }),
+  );
+  temporalPhaseSelect.value = "0";
+  temporalKSelect.replaceChildren(
+    ...[5, 6, 8, 12, 16].map((k) => {
+      const option = document.createElement("option");
+      option.value = String(k);
+      option.textContent = `K=${k}`;
+      return option;
+    }),
+  );
+  temporalKSelect.value = "12";
+  temporalBenchmarkSelect.replaceChildren(
+    ...TEMPORAL_BENCHMARK_KEYS.map((key) => {
+      const entry = temporalBundle?.benchmarks[key];
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = `${key} — ${entry?.label ?? "benchmark"} (${entry?.schedule.bars.length ?? 0} bars)`;
+      return option;
+    }),
+  );
+  temporalBenchmarkSelect.value = TEMPORAL_BENCHMARK_KEYS[0];
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
+}
+
+function playSelectedTemporalGroove(): void {
+  if (!temporalBundle || !temporalSelectedMask) return;
+  const phaseValue = Number(temporalPhaseSelect.value);
+  const phase = Number.isInteger(phaseValue) ? phaseValue : 0;
+  if (!temporalSelectedMask.playable) {
+    const message = `Boundary state ${temporalSelectedMask.stateId}@${phase} has no office palette; governed playback is withheld (fail closed).`;
+    temporalStatus.textContent = message;
+    temporalPlaybackStatus.textContent = message;
+    temporalLastSchedule = null;
+    syncTemporalControls();
+    return;
+  }
+  const schedule = scheduleForSelectedTemporalMask();
+  if (!schedule) return;
+  temporalLastSchedule = schedule;
+  temporalLastScheduleName = `l42-${temporalSelectedMask.stateId}@${phase}-k${schedule.bars[0].k}`;
+  const started = temporalAudioPlayer.playSchedule(schedule);
+  if (!started) {
+    temporalStatus.textContent = temporalAudioPlayer.currentDetail();
+  } else {
+    temporalStatus.textContent = `Playing governed groove for ${schedule.bars[0].node} (K=${schedule.bars[0].k}, ${schedule.bars[0].meter.meter}).`;
+    temporalPlaybackStatus.textContent = temporalAudioPlayer.currentDetail();
+  }
+  syncTemporalControls();
+}
+
+function playTemporalBenchmark(): void {
+  if (!temporalBundle) return;
+  const key = temporalBenchmarkSelect.value as TemporalBenchmarkKey;
+  const entry = temporalBundle.benchmarks[key];
+  if (!entry) return;
+  temporalLastSchedule = entry.schedule;
+  temporalLastScheduleName = `l42-benchmark-${key}`;
+  const started = temporalAudioPlayer.playSchedule(entry.schedule);
+  if (!started) {
+    temporalStatus.textContent = temporalAudioPlayer.currentDetail();
+  } else {
+    temporalStatus.textContent = `Playing L41 benchmark ${key} (${entry.label}, ${entry.schedule.bars.length} bars).`;
+    temporalPlaybackStatus.textContent = temporalAudioPlayer.currentDetail();
+  }
+  syncTemporalControls();
+}
+
+function activeRouteStateIds(): number[] {
+  if (!session || !legalMoveCatalog) return [];
+  const route = session.modalRoute;
+  if (route.startAnchorId === null || route.moveIds.length === 0) return [];
+  const ids = [route.startAnchorId];
+  let expected = route.startAnchorId;
+  for (const moveId of route.moveIds) {
+    const move = legalMoveCatalog.movesById.get(moveId);
+    if (!move || move.sourceId !== expected) return [];
+    ids.push(move.targetId);
+    expected = move.targetId;
+  }
+  return ids;
+}
+
+function replayGovernedRoute(): void {
+  if (!temporalBundle) return;
+  const ids = activeRouteStateIds();
+  if (ids.length === 0) {
+    temporalStatus.textContent = "No local route is recorded. Start a route and apply declared moves before replaying a governed route.";
+    return;
+  }
+  const hops = routeHopsFromAnchors(ids);
+  const schedule = compileRouteTemporalSchedule(hops, { label: "l42-governed-route" });
+  temporalLastSchedule = schedule;
+  temporalLastScheduleName = "l42-governed-route";
+  const started = temporalAudioPlayer.playSchedule(schedule);
+  if (!started) {
+    temporalStatus.textContent = temporalAudioPlayer.currentDetail();
+  } else {
+    temporalStatus.textContent = `Playing governed D2-A route through ${ids.length} anchors (${schedule.bars.length} bars, ${schedule.summary.microStepCount} steps, S_16 carry).`;
+    temporalPlaybackStatus.textContent = temporalAudioPlayer.currentDetail();
+  }
+  syncTemporalControls();
+}
+
+function exportTemporalMidi(): void {
+  if (temporalSelectedMask !== null && !temporalSelectedMask.playable) {
+    temporalStatus.textContent = "Boundary state has no office palette; no .mid export is produced (fail closed).";
+    return;
+  }
+  let schedule = temporalLastSchedule;
+  let name = temporalLastScheduleName;
+  if (!schedule && temporalSelectedMask?.playable) {
+    const selectedSchedule = scheduleForSelectedTemporalMask();
+    if (selectedSchedule) {
+      schedule = selectedSchedule;
+      name = `l42-${temporalSelectedMask.stateId}@${Number(temporalPhaseSelect.value) || 0}-k${selectedSchedule.bars[0].k}`;
+    }
+  }
+  if (!schedule && temporalBundle) {
+    const key = temporalBenchmarkSelect.value as TemporalBenchmarkKey;
+    const entry = temporalBundle.benchmarks[key];
+    if (entry) {
+      schedule = entry.schedule;
+      name = `l42-benchmark-${key}`;
+    }
+  }
+  if (!schedule) {
+    temporalStatus.textContent = "No governed schedule is available to export.";
+    return;
+  }
+  const bytes = encodeTemporalMidi(schedule, name);
+  const blob = new Blob([bytes.slice().buffer], { type: "audio/midi" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${name}.mid`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  temporalStatus.textContent = `Exported ${name}.mid (${bytes.length} bytes).`;
+  syncTemporalControls();
+}
+
+function stopGovernedForLegacy(): void {
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  }
 }
 
 function replayRouteSound(): void {
@@ -604,6 +992,7 @@ function replayRouteSound(): void {
     replayStatus.textContent = "The legal-move catalog is unavailable for this projection.";
     return;
   }
+  stopGovernedForLegacy();
   const plan = planOrreryRouteReplay({
     startAnchorId: session.modalRoute.startAnchorId,
     moveIds: session.modalRoute.moveIds,
@@ -630,6 +1019,7 @@ function replayRouteSound(): void {
 }
 
 function replayQOrbitSound(): void {
+  stopGovernedForLegacy();
   const mapping = replayBucketOverlay.checked ? "bucket-overlay" : "cursor";
   const plan = planFivefoldOrbitReplay({ mapping });
   if (plan.kind === "invalid") {
@@ -652,6 +1042,7 @@ function replayQOrbitSound(): void {
 }
 
 function replayAndalusianSound(): void {
+  stopGovernedForLegacy();
   const plan = planAndalusianCadenceReplay();
   if (plan.kind === "invalid") {
     replayStatus.textContent = plan.message;
@@ -671,6 +1062,7 @@ function replayAndalusianSound(): void {
 }
 
 function replayGoldenPathSound(): void {
+  stopGovernedForLegacy();
   const bridgeValue = goldenPathBridgeSelect.value;
   const plan = planGoldenPathCadenceReplay(
     isGoldenPathBridgeId(bridgeValue) ? { bridge: bridgeValue } : {},
@@ -693,6 +1085,7 @@ function replayGoldenPathSound(): void {
 }
 
 function replayParallelMinorSound(): void {
+  stopGovernedForLegacy();
   const routeValue = parallelMinorRouteSelect.value;
   const plan = planParallelMinorModulationReplay({
     route: isParallelMinorRoute(routeValue) ? routeValue : undefined,
@@ -787,6 +1180,7 @@ function replayDerivedPathOption(): void {
     replayStatus.textContent = "Derive a path first.";
     return;
   }
+  stopGovernedForLegacy();
   const index = Number(derivedPathResultSelect.value);
   const path = derivedPathSearch.paths[index];
   if (!path) {
@@ -1390,6 +1784,7 @@ function renderTaxonomyInspector(record: TaxonomyRecord | null): void {
     return;
   }
   renderTaxonomyExplanation(taxonomyInspector, explainTaxonomyRecord(record.stateId, taxonomyView.model, taxonomyDataset, taxonomyContext));
+  setTemporalSelectedMask(record.stateId);
 }
 
 function taxonomyFilter(): TaxonomyFilter {
@@ -1634,6 +2029,9 @@ function selectAnchor(node: OrreryNode, selectionSource: "restore" | "user" = "r
   if (!session) {
     return;
   }
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  }
 
   session = selectSessionAnchor(session, node.state.stateId);
   renderScenePresentation(node);
@@ -1657,6 +2055,7 @@ function selectAnchor(node: OrreryNode, selectionSource: "restore" | "user" = "r
   renderLandforms(node);
   renderEvidenceBlock(node);
   renderAudioPalette(audioEngine.select(node, session.courtPresentationPosition, selectionSource === "user"));
+  setTemporalSelectedMask(node.state.stateId);
   // The engine stops any progression on node change; re-issue it for the new
   // anchor when the harmony toggle is still engaged.
   if (harmonyEnabled && audioEngine.snapshot().transport === "playing" && !audioEngine.snapshot().visualOnly) {
@@ -1674,6 +2073,9 @@ function selectCourtPosition(courtPosition: CourtPosition): void {
   }
   if (session.courtPresentationPosition === courtPosition) {
     return;
+  }
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
   }
 
   try {
@@ -1982,9 +2384,16 @@ clearLinkSelectionButton.addEventListener("click", () => {
   }
 
   session = clearSessionSelection(session);
+  if (temporalAudioPlayer.isPlaying()) {
+    temporalAudioPlayer.stop();
+  }
+  temporalSelectedMask = null;
+  temporalLastSchedule = null;
   audioEngine.clearSelection();
   harmonyEnabled = false;
   renderHarmonyReadout([]);
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
   updateAnchorUrl(null);
   clearInspector();
   clearScenePresentation();
@@ -2107,6 +2516,7 @@ harmonyReseed.addEventListener("click", () => {
 
 initializeCourtControls();
 initializeTaxonomyExplorer();
+initializeTemporalObservatory();
 populateDerivedPathSelectors();
 syncReplayControls();
 audioEngine.subscribe(renderAudioState);
@@ -2120,6 +2530,40 @@ taxonomyStateId.addEventListener("change", () => {
   renderTaxonomyInspector(value === "" || !taxonomyView.model ? null : taxonomyRecordById(Number(value), taxonomyView.model));
   renderTaxonomyRecords();
 });
+temporalStateSelect.addEventListener("change", () => {
+  const value = temporalStateSelect.value;
+  if (value === "") {
+    temporalSelectedMask = null;
+    temporalLastSchedule = null;
+    renderTemporalObservatoryReadout();
+    syncTemporalControls();
+    return;
+  }
+  setTemporalSelectedMask(Number(value));
+});
+temporalPhaseSelect.addEventListener("change", () => {
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
+});
+temporalKSelect.addEventListener("change", () => {
+  renderTemporalObservatoryReadout();
+  syncTemporalControls();
+});
+temporalBenchmarkSelect.addEventListener("change", () => {
+  if (!temporalBundle) return;
+  const key = temporalBenchmarkSelect.value as TemporalBenchmarkKey;
+  const entry = temporalBundle.benchmarks[key];
+  if (!entry) return;
+  temporalLastSchedule = entry.schedule;
+  temporalLastScheduleName = `l42-benchmark-${key}`;
+  temporalPlaybackStatus.textContent = `Benchmark ready: ${key} (${entry.label}, ${entry.schedule.bars.length} bars, ${entry.schedule.microSteps.length} steps).`;
+  syncTemporalControls();
+});
+temporalPlayButton.addEventListener("click", playSelectedTemporalGroove);
+temporalStopButton.addEventListener("click", () => stopTemporalPlayback("Governed groove stopped."));
+temporalReplayRouteButton.addEventListener("click", replayGovernedRoute);
+temporalPlayBenchmarkButton.addEventListener("click", playTemporalBenchmark);
+temporalExportMidiButton.addEventListener("click", exportTemporalMidi);
 sceneQualityMode.addEventListener("change", () => {
   renderSceneQuality();
 });
@@ -2130,7 +2574,9 @@ window.addEventListener("resize", () => {
 });
 window.addEventListener("pagehide", () => {
   scene?.dispose();
+  temporalAudioPlayer.dispose();
   audioEngine.dispose();
+  sharedAudio.reset();
 });
 
 void start();

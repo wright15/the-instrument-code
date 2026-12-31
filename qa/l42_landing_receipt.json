@@ -1,0 +1,337 @@
+{
+  "authorization": {
+    "D1": "confirmed: land additive temporal observatory read-model generator, independent validator, and TypeScript phase-lift/MIDI modules; no frozen byte changes; harmonic.C_H null",
+    "D2": "confirmed: emit deterministic 462-mask read-model with 308 playable and 154 withheld boundary masks, exact S_16 tables, and three L41 benchmark schedules",
+    "D3": "confirmed: add WebAudio D2-A groove player on shared AudioContext with pre-gesture safety, visual-only/mute/volume respect, and legacy mutual exclusion",
+    "D4": "confirmed: add Temporal Observatory UI readout/controls synced to anchor and taxonomy selection with boundary fail-closed messaging and .mid export",
+    "D5": "confirmed: refresh CRT-347 sidecar; leave bl092-cascade-refresh and BL-094 untouched; exact eleven-script ledger cascade",
+    "D6": "confirmed: single dedicated commit, fast-forward main, push origin main, no tag, 0 LLM calls"
+  },
+  "base": {
+    "baseCommit": "5d0d65fdd62e6a83ca7b2013b8a3c2558756c6ba",
+    "baseLabel": "L41",
+    "branch": "l42-orrery-temporal-instrument",
+    "fastForwardMain": true,
+    "mainMutation": true,
+    "push": true,
+    "tag": false
+  },
+  "cascade": {
+    "outputs": [
+      {
+        "path": "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "postBytes": 194194,
+        "postSha256": "cd05c5b50d3452edf6c96169e0025a0038f6567cd935559734dcfc75e6c772e3"
+      },
+      {
+        "path": "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "postBytes": 3927,
+        "postSha256": "6bec3910002dffb3a1ecb9cf4e4a28c7bed48dec5c858d29b30806fa2bc9ab58"
+      },
+      {
+        "path": "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "postBytes": 12645,
+        "postSha256": "21415bae1fd4522b344689d83d382a2081fb62714a8e9083cb61cd3bea5d2960"
+      },
+      {
+        "path": "qa/pentatonic-binding-audit-closure.json",
+        "postBytes": 4552,
+        "postSha256": "0aab6c9c4f0569b459f734f2d68189395e2d247ed0b236a228b21e11371337b7"
+      },
+      {
+        "path": "qa/fivefold-engine-promotion-evidence.json",
+        "postBytes": 23220,
+        "postSha256": "2b5db0496974dc2e7b6ade73431e40dbf213bb98f4a9a19fec2af15e42288ac6"
+      },
+      {
+        "path": "qa/fifth-space-census-validation.json",
+        "postBytes": 16323,
+        "postSha256": "b74750cf49940f24fa306c247453549bf9deef847fecb277e181a583bb48ff84"
+      },
+      {
+        "path": "qa/twin-hub-convergence-validation.json",
+        "postBytes": 5369,
+        "postSha256": "107651d84b0794f68b4c412c4a8babc605939ccf7b9a4492705ac59f7e522d3f"
+      },
+      {
+        "path": "qa/shadow-ladder-validation.json",
+        "postBytes": 5382,
+        "postSha256": "2d642e95a4b79ac68d492be9fa27b78d81323e1fcbc55948bb54b2ab60944975"
+      },
+      {
+        "path": "orrery/src/generated/taxonomy-read-model.v1.json",
+        "postBytes": 664518,
+        "postSha256": "2d2b926b9fd859ffd05d64813e0007437eb015aac3a916dcf0494bf191cc5f95"
+      },
+      {
+        "path": "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+        "postBytes": 66006,
+        "postSha256": "b866c0e769cce1d38d15c71d8da1b4fab2c3da3dffe3199b7f56928e811a7f25"
+      },
+      {
+        "path": "orrery/src/generated/field-derivation-bundle.v1.json",
+        "postBytes": 2783,
+        "postSha256": "86b0f0dfad3854a4c4470c8c40da45983d65fff5675e78cc6e5bd58fd5b4d349"
+      }
+    ],
+    "scripts": [
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-fifth-space-census.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-shadow-ladder.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-twin-hub-convergence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-pentatonic-binding-audit-closure.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/build-fivefold-engine-promotion-evidence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-fifth-space-census.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-twin-hub-convergence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-shadow-ladder.py"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-taxonomy-read-model.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-d-tier-taxonomy-dataset.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-field-derivation-bundle.mjs"
+      }
+    ],
+    "semanticInvariancePass": true
+  },
+  "closure": {
+    "fieldDerivationBundle": {
+      "bundleFingerprint": "6b2db44631b826c0a8e9cb3a2a99e6c1b06ec3ddfdbe8a1063ff4e084cba39fb",
+      "stale": false
+    },
+    "manifestBeforeReceipt": {
+      "checksumsSha256": "26cc64ed971c4163af4ddc9a34031351bc8411e56cc2d180d04a88041f521b74",
+      "fileCount": 2131,
+      "sha256": "f089ebef65dca9b808a9d7692668e7dc096ea400b43e2a04b73e1778e6c18f15",
+      "totalBytes": 309211140
+    },
+    "manifestNote": "MANIFEST.json and CHECKSUMS.sha256 are regenerated after this receipt is written so the receipt is included; manifestBeforeReceipt records the pre-inclusion state.",
+    "prose": {
+      "verdict": "PASS",
+      "violations": 0
+    },
+    "release": {
+      "checksFailed": 0,
+      "checksPassed": 418,
+      "releaseId": "seven-governors-integrated-1.9.0",
+      "verdict": "PASS"
+    }
+  },
+  "commit": {
+    "branch": "l42-orrery-temporal-instrument",
+    "mainMutation": true,
+    "message": "build(l42): land orrery temporal instrument",
+    "push": true,
+    "singleCommit": true,
+    "tag": false
+  },
+  "crt347Teleology": {
+    "candidateFingerprint": "f221f0f052cddd45eb64162c632900373e3c4343dad724909824b829c9b8e90e",
+    "checksFailed": 0,
+    "checksPassed": 22,
+    "pytestFailed": 0,
+    "pytestPassed": 16,
+    "reportFingerprint": "fca478dc2dbb6603ca6f43836824c726e62bde6cfc7f5e5e52b07c471572a13c"
+  },
+  "date": "2026-12-31",
+  "diffScope": {
+    "changedCount": 32,
+    "changedPaths": [
+      "CHECKSUMS.sha256",
+      "MANIFEST.json",
+      "canonical/fivefold-capability-candidates/fivefold-capability-teleology-v1.json",
+      "canonical/fivefold-incubator/fifth-space-census-v0.json",
+      "canonical/fivefold-incubator/shadow-ladder-v0.json",
+      "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+      "orrery/index.html",
+      "orrery/scripts/validate-orrery-temporal-observatory.mjs",
+      "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+      "orrery/src/generated/field-derivation-bundle.v1.json",
+      "orrery/src/generated/taxonomy-read-model.v1.json",
+      "orrery/src/generated/temporal-observatory.v1.json",
+      "orrery/src/main.ts",
+      "orrery/src/style.css",
+      "orrery/src/temporal-observatory-audio.ts",
+      "orrery/src/temporal-observatory.test.ts",
+      "orrery/src/temporal-observatory.ts",
+      "package.json",
+      "provenance/DECISION_LEDGER.md",
+      "qa/fifth-space-census-validation.json",
+      "qa/fivefold-capability-teleology-validation.json",
+      "qa/fivefold-engine-promotion-evidence.json",
+      "qa/integrated-release-validation.json",
+      "qa/l42_fence_audit.json",
+      "qa/l42_landing_receipt.json",
+      "qa/l42_t0_receipt.json",
+      "qa/orrery-field-derivation-bundle-validation.json",
+      "qa/pentatonic-binding-audit-closure.json",
+      "qa/shadow-ladder-validation.json",
+      "qa/twin-hub-convergence-validation.json",
+      "scripts/build-orrery-temporal-observatory.py",
+      "tests/test_l42_orrery_temporal_observatory.py"
+    ],
+    "forbidden": [],
+    "pass": true,
+    "runtimeDiff": [],
+    "unexpected": []
+  },
+  "directive": "L42-ORRERY-TEMPORAL-INSTRUMENT",
+  "directiveRevision": "rev 1",
+  "guardFlags": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "ledger": {
+    "after": {
+      "bytes": 506259,
+      "lines": 4767,
+      "sha256": "47117530e8b9d2be47cc4fcb7da7750e1e9eda9b85f91cac2382913fecddc6d3"
+    },
+    "before": {
+      "bytes": 497289,
+      "lines": 4745,
+      "sha256": "6dc72e398227389d3ccaa89588f62bc33984cd8b9a154771efd55e7add967daa"
+    },
+    "entryOccurrences": 1,
+    "prefixIdentity": true
+  },
+  "llmCalls": 0,
+  "provenance": {
+    "audioModule": {
+      "path": "orrery/src/temporal-observatory-audio.ts",
+      "sha256": "eef94f42fbf4bbfcd5712c2d788b1447ea66c542beb69a87fbdd0ea92255a84f"
+    },
+    "bundle": {
+      "path": "orrery/src/generated/temporal-observatory.v1.json",
+      "sha256": "f44d459a1df2e6dbc9e2b628a1db1ec2b73de24b5e38213756c2378c8498fc45"
+    },
+    "fenceAudit": {
+      "path": "qa/l42_fence_audit.json",
+      "sha256": "402da31e5491220400f4fd29c87053d3f9e0640c28fc67014e7e516db0186fec"
+    },
+    "fieldDerivationValidation": {
+      "path": "qa/orrery-field-derivation-bundle-validation.json",
+      "sha256": "052804790f64afce9e4f755de18574de7cbadb56fb0527ab697bb227a863c8f9"
+    },
+    "generator": {
+      "path": "scripts/build-orrery-temporal-observatory.py",
+      "sha256": "dfec6654c343d9bd8cfe3ed79649c5cd3f7e66ce7ee80d180f94400eaf849972"
+    },
+    "orreryIndex": {
+      "path": "orrery/index.html",
+      "sha256": "4c0f8e2ca57a8dc602059092d5368c73941fc793d56d01c79de6ad9d1d07b6a8"
+    },
+    "orreryMain": {
+      "path": "orrery/src/main.ts",
+      "sha256": "b8666bfac67482d048052d3a670cb6ad7bc17c19f8e166b4c032892b29fa9ee6"
+    },
+    "orreryStyle": {
+      "path": "orrery/src/style.css",
+      "sha256": "5f8e27731c2615348b9d14a7e321ed07c9eda370de84fc97dd23148c7c770979"
+    },
+    "packageJson": {
+      "path": "package.json",
+      "sha256": "ff8a9b3a4de6fdee568291bc2e5e1f5600f7d53f642cf911e494e5bdd89e4808"
+    },
+    "pytestSuite": {
+      "path": "tests/test_l42_orrery_temporal_observatory.py",
+      "sha256": "7d59e6f9334cac8a5c8b1ad343062ba4a8b8c61bf80c539b20818622057ad72e"
+    },
+    "sidecar": {
+      "path": "canonical/fivefold-capability-candidates/fivefold-capability-teleology-v1.json",
+      "sha256": "02c17d8eafd844612b219834166eac4deb17d2683b3d839a3da6e7010dd4b32d"
+    },
+    "sidecarValidation": {
+      "path": "qa/fivefold-capability-teleology-validation.json",
+      "sha256": "afb98b94711d46d4412b9878ba179e675ea87081d3fa4bd80657b2726fcae177"
+    },
+    "t0Receipt": {
+      "path": "qa/l42_t0_receipt.json",
+      "sha256": "b16bf06e45d435797d122871a09ae8c5ffbc7df71a850eafff075490113e9971"
+    },
+    "temporalModule": {
+      "path": "orrery/src/temporal-observatory.ts",
+      "sha256": "5d1968f6b37892f63a33ea2b3e0065e16c4e73cf9942ed4790bcc87cce168146"
+    },
+    "validator": {
+      "path": "orrery/scripts/validate-orrery-temporal-observatory.mjs",
+      "sha256": "efd1193eaa4566ac45404bb6b42bc33d73bc44b2eb40e1af4428352c7d3ee626"
+    },
+    "vitestSuite": {
+      "path": "orrery/src/temporal-observatory.test.ts",
+      "sha256": "d7670ba12768541ebb2ca899bf9b990860d26b19ec23094a62aa99514fb689c0"
+    }
+  },
+  "repoWrites": 32,
+  "schemaVersion": "governed-loop.l42-landing-receipt.v1",
+  "status": "COMPLETE",
+  "task": "landing",
+  "verification": {
+    "bl092CascadeRefreshValidator": "PASS",
+    "crt347PytestPassed": 16,
+    "elementalPentatonicScaleMap": "PASS",
+    "fieldDerivationValidation": "PASS",
+    "fivefoldCapabilityTeleology": "PASS",
+    "l42PytestPassed": 7,
+    "ledgerPins": "PASS",
+    "mechanicsThermodynamicsRegistry": "PASS",
+    "mechanicsThermodynamicsRegistryV2": "PASS",
+    "orreryTemporalObservatoryCheck": "PASS",
+    "orreryVitestTestFilesPassed": 51,
+    "orreryVitestTestsPassed": 531,
+    "tscNoEmit": "PASS",
+    "twoPassDeterminism": true,
+    "viteBuild": "PASS"
+  }
+}

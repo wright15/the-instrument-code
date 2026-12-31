@@ -26,6 +26,7 @@
     "orrery:photonic:check": "node scripts/build-photonic-overlay.mjs --check && node orrery/scripts/validate-photonic-overlay.mjs",
     "orrery:taxonomy:check": "node scripts/build-orrery-taxonomy-read-model.mjs --check && node scripts/validate-orrery-taxonomy-read-model.mjs",
     "orrery:d-tier:check": "node scripts/build-orrery-d-tier-taxonomy-dataset.mjs --check && node scripts/validate-orrery-d-tier-taxonomy-dataset.mjs",
+    "orrery:temporal-observatory:check": "python3 scripts/build-orrery-temporal-observatory.py --check && node orrery/scripts/validate-orrery-temporal-observatory.mjs",
     "orrery:d-tier-operator-probe:check": "node scripts/build-d-tier-operator-probe.mjs --check && node orrery/scripts/validate-d-tier-operator-probe.mjs",
     "orrery:semantic-derivation-census:check": "node scripts/build-semantic-derivation-census.mjs --check && node orrery/scripts/validate-semantic-derivation-census.mjs",
     "orrery:semantic-transport-probe:check": "node scripts/build-semantic-transport-probe.mjs --check && node orrery/scripts/validate-semantic-transport-probe.mjs",

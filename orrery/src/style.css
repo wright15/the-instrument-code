@@ -2276,3 +2276,99 @@ a:focus-visible {
     border-left: 0;
   }
 }
+
+.temporal-observatory-console {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgb(133 165 212 / 28%);
+  background:
+    linear-gradient(105deg, rgb(47 78 123 / 12%), transparent 48%),
+    rgb(9 17 30 / 76%);
+}
+
+.temporal-observatory-copy h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.035em;
+}
+
+.temporal-observatory-note,
+.temporal-observatory-status {
+  margin: 8px 0 0;
+  color: #b7c7df;
+  line-height: 1.5;
+}
+
+.temporal-observatory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+}
+
+.temporal-observatory-controls label {
+  display: grid;
+  gap: 5px;
+  color: #b6c7df;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.temporal-observatory-controls select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid rgb(151 180 222 / 38%);
+  color: #dbe7fa;
+  background: #0b121f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.temporal-observatory-controls button {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid rgb(151 180 222 / 38%);
+  color: #dbe7fa;
+  background: #0b121f;
+  cursor: pointer;
+}
+
+.temporal-observatory-controls button:hover:not(:disabled),
+.temporal-observatory-controls select:hover {
+  border-color: #8fb7f6;
+}
+
+.temporal-observatory-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.temporal-observatory-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 9px 16px;
+  margin: 0;
+}
+
+.temporal-observatory-readout > div {
+  border-left: 2px solid rgb(143 183 246 / 55%);
+  padding: 4px 0 4px 10px;
+}
+
+.temporal-observatory-readout dt {
+  color: #8a99af;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.temporal-observatory-readout dd {
+  margin: 4px 0 0;
+  color: #dbe7fa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}

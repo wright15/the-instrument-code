@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "governed-loop.l42-t0.v1",
+  "task": "T0",
+  "directive": "L42-ORRERY-TEMPORAL-INSTRUMENT",
+  "directiveRevision": "rev 1",
+  "date": "2026-12-31",
+  "status": "COMPLETE",
+  "base": {
+    "branch": "l42-orrery-temporal-instrument",
+    "baseCommit": "5d0d65fdd62e6a83ca7b2013b8a3c2558756c6ba",
+    "baseLabel": "L41",
+    "mainAlignedAtL41": true,
+    "treeClean": true,
+    "checksumsSha256": "0296a4a852b778dada9c4778947207bfc1d45450869695a41fb1160b9aa28119",
+    "ledgerBytes": 497289,
+    "ledgerLines": 4745,
+    "ledgerSha256": "6dc72e398227389d3ccaa89588f62bc33984cd8b9a154771efd55e7add967daa",
+    "manifestFileCount": 2122,
+    "manifestSha256": "cb99e1f68d03cab7b00e0b58ccc75c7e0f1b353b609f8b386affd3449716c095",
+    "manifestTotalBytes": 306387161,
+    "guardNamespace": "harmonic.C_H",
+    "guardSha256": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+    "guardStatus": "unresolved",
+    "guardValue": null
+  },
+  "pins": {
+    "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json": {
+      "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "match": true
+    },
+    "src/fivefold/quintessence.py": {
+      "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "match": true
+    },
+    "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py": {
+      "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/mvp9_temporal.py": {
+      "actual": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "expected": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/rhythmic_taxonomy.py": {
+      "actual": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "expected": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/temporal_observatory_core.py": {
+      "actual": "84ff075dc16fbcb12357fcb54bded19ab7cd3153b7dcacf7662b13e84722fb71",
+      "expected": "84ff075dc16fbcb12357fcb54bded19ab7cd3153b7dcacf7662b13e84722fb71",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/node_observatory_temporal.py": {
+      "actual": "d3cd0fcdfb21544d79d24832e7adbd9f08a9b12883c6e73a308ab70f85a4c208",
+      "expected": "d3cd0fcdfb21544d79d24832e7adbd9f08a9b12883c6e73a308ab70f85a4c208",
+      "match": true
+    },
+    "docs/specs/fivefold_constructs_engine_spec.md": {
+      "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "match": true
+    },
+    "docs/specs/degree-ladder-v0.1.0.md": {
+      "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "match": true
+    },
+    "orrery/src/audio.ts": {
+      "actual": "e863b845c8f2709a0fe0e6fe706dce603e795b760c6561d110d240ddb1dfca88",
+      "expected": "e863b845c8f2709a0fe0e6fe706dce603e795b760c6561d110d240ddb1dfca88",
+      "match": true
+    },
+    "orrery/src/harmony.ts": {
+      "actual": "aae18721cc52f9e7a81cbded65ea8422cf8de140cdd68ae2639293ebcea4f868",
+      "expected": "aae18721cc52f9e7a81cbded65ea8422cf8de140cdd68ae2639293ebcea4f868",
+      "match": true
+    }
+  },
+  "pinMismatches": [],
+  "predeclaredChecks": {
+    "R1": {
+      "name": "Additive Orrery temporal observatory instrument, CRT-347 sidecar refresh, and frozen upstream scope",
+      "criterion": "L42 is additive under scripts/build-orrery-temporal-observatory.py, orrery/scripts/validate-orrery-temporal-observatory.mjs, orrery/src/generated/temporal-observatory.v1.json, orrery/src/temporal-observatory.ts, orrery/src/temporal-observatory-audio.ts, orrery/src/temporal-observatory.test.ts, additive UI wiring, tests/test_l42_orrery_temporal_observatory.py, CRT-347 sidecar refresh, QA receipts, the ledger entry, the required ledger cascade, MANIFEST.json, and CHECKSUMS.sha256; all ten frozen upstream pins (including orrery/src/audio.ts and orrery/src/harmony.ts) remain byte-identical."
+    },
+    "R2": {
+      "name": "Zero-float taxonomy read-model fidelity, 12-phase transposition equivariance, S_16 parity, and SMF-1 MIDI export",
+      "criterion": "temporal-observatory.v1.json carries 462 mask records (308 playable, 154 withheld boundary), 462 -> 386 -> 289 -> 30 taxonomy counts, 202 dwell singletons, 10 achiral / 452 chiral / 0 chiral dwell collisions, zero floats, zero vocabulary leaks, exact S_16 transfer tables, exact L41 benchmark parity, and exact client-side SMF-1 MIDI byte structure."
+    },
+    "R3": {
+      "name": "WebAudio gesture safety, mutual exclusion with legacy engine, and closure hygiene",
+      "criterion": "No AudioContext is created before the explicit #audio-enable gesture; #audio-visual-only and #audio-mute suppress governed playback; OrreryAudioEngine and TemporalObservatoryAudioPlayer coordinate cleanly; all 521 existing Vitest tests and Playwright browser checks remain green alongside the new L42 suite; top-level npm run validate closes 418/0 with 0 prose violations and second-pass manifest hash idempotency."
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "repoWrites": 1,
+  "stopRulesTriggered": []
+}

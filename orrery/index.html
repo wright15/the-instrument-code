@@ -487,6 +487,82 @@
         </p>
       </section>
 
+      <section class="temporal-observatory-console" id="temporal-observatory-console" aria-labelledby="temporal-observatory-heading">
+        <div class="temporal-observatory-copy">
+          <p class="eyebrow">L40–L41 read-only instrument</p>
+          <h2 id="temporal-observatory-heading">Temporal Observatory</h2>
+          <p id="temporal-observatory-authority-note" class="temporal-observatory-note">
+            Governed integer schedules and rhythmic taxonomy are planning evidence (authored presentation).
+            Global harmonic.C_H remains unresolved with a null value; no admission, physical quantity, or causation
+            claim is created.
+          </p>
+        </div>
+        <div class="temporal-observatory-controls" aria-label="Temporal observatory controls">
+          <label for="temporal-observatory-state">
+            <span>Selected state</span>
+            <select id="temporal-observatory-state"></select>
+          </label>
+          <label for="temporal-observatory-phase">
+            <span>Phase</span>
+            <select id="temporal-observatory-phase"></select>
+          </label>
+          <label for="temporal-observatory-k">
+            <span>Elastic K</span>
+            <select id="temporal-observatory-k"></select>
+          </label>
+          <label for="temporal-observatory-benchmark">
+            <span>L41 benchmark</span>
+            <select id="temporal-observatory-benchmark"></select>
+          </label>
+          <button id="temporal-observatory-play" type="button" disabled>Play Governed Groove</button>
+          <button id="temporal-observatory-stop" type="button" disabled>Stop groove</button>
+          <button id="temporal-observatory-replay-route" type="button" disabled>Replay Active Route (Governed D2-A)</button>
+          <button id="temporal-observatory-play-benchmark" type="button" disabled>Play benchmark</button>
+          <button id="temporal-observatory-export-midi" type="button" disabled>Export .mid</button>
+        </div>
+        <p id="temporal-observatory-status" class="temporal-observatory-status" role="status" aria-live="polite">
+          Select an anchor or taxonomy state to inspect its L40–L41 rhythmic signature.
+        </p>
+        <dl class="temporal-observatory-readout">
+          <div>
+            <dt>Selected mask / phase</dt>
+            <dd id="temporal-observatory-node">-</dd>
+          </div>
+          <div>
+            <dt>Dwell d-vector (24 ticks)</dt>
+            <dd id="temporal-observatory-dwell-duration">-</dd>
+          </div>
+          <div>
+            <dt>Singleton / cluster</dt>
+            <dd id="temporal-observatory-singleton">-</dd>
+          </div>
+          <div>
+            <dt>Transit d-vector (12 ticks)</dt>
+            <dd id="temporal-observatory-transit-duration">-</dd>
+          </div>
+          <div>
+            <dt>Subnode meters (12/8, 4/4, 8/4)</dt>
+            <dd id="temporal-observatory-dwell-meter">-</dd>
+          </div>
+          <div>
+            <dt>Transit meters (3/4, 6/8, 5/8 legacy)</dt>
+            <dd id="temporal-observatory-transit-meters">-</dd>
+          </div>
+          <div>
+            <dt>Focal pentatonic class</dt>
+            <dd id="temporal-observatory-focal-class">-</dd>
+          </div>
+          <div>
+            <dt>Chiral mirror (I_0) partner</dt>
+            <dd id="temporal-observatory-mirror">-</dd>
+          </div>
+          <div>
+            <dt>Playback status</dt>
+            <dd id="temporal-observatory-playback-status">Read-only tempo map pending</dd>
+          </div>
+        </dl>
+      </section>
+
       <div class="orrery-layout">
         <section class="scene-panel" aria-labelledby="scene-heading">
           <div class="scene-topline">

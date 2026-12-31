@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "governed-loop.l42-fence-audit.v1",
+  "directive": "L42-ORRERY-TEMPORAL-INSTRUMENT",
+  "directiveRevision": "rev 1",
+  "date": "2026-12-31",
+  "artifacts": {
+    "generator": {
+      "path": "scripts/build-orrery-temporal-observatory.py",
+      "sha256": "dfec6654c343d9bd8cfe3ed79649c5cd3f7e66ce7ee80d180f94400eaf849972"
+    },
+    "validator": {
+      "path": "orrery/scripts/validate-orrery-temporal-observatory.mjs",
+      "sha256": "efd1193eaa4566ac45404bb6b42bc33d73bc44b2eb40e1af4428352c7d3ee626"
+    },
+    "bundle": {
+      "path": "orrery/src/generated/temporal-observatory.v1.json",
+      "sha256": "f44d459a1df2e6dbc9e2b628a1db1ec2b73de24b5e38213756c2378c8498fc45"
+    },
+    "tsModule": {
+      "path": "orrery/src/temporal-observatory.ts",
+      "sha256": "5d1968f6b37892f63a33ea2b3e0065e16c4e73cf9942ed4790bcc87cce168146"
+    },
+    "audioModule": {
+      "path": "orrery/src/temporal-observatory-audio.ts",
+      "sha256": "eef94f42fbf4bbfcd5712c2d788b1447ea66c542beb69a87fbdd0ea92255a84f"
+    },
+    "vitestSuite": {
+      "path": "orrery/src/temporal-observatory.test.ts",
+      "sha256": "d7670ba12768541ebb2ca899bf9b990860d26b19ec23094a62aa99514fb689c0"
+    },
+    "pytestSuite": {
+      "path": "tests/test_l42_orrery_temporal_observatory.py",
+      "sha256": "7d59e6f9334cac8a5c8b1ad343062ba4a8b8c61bf80c539b20818622057ad72e"
+    },
+    "t0Receipt": {
+      "path": "qa/l42_t0_receipt.json",
+      "sha256": "b16bf06e45d435797d122871a09ae8c5ffbc7df71a850eafff075490113e9971"
+    }
+  },
+  "checks": {
+    "R1": {
+      "status": "PASS",
+      "note": "provisional scope at authoring time; the final R1 scope including the ledger-binding cascade and refreshed validation reports is verified in qa/l42_landing_receipt.json",
+      "provisionalChangedPaths": [
+        "canonical/fivefold-capability-candidates/fivefold-capability-teleology-v1.json",
+        "orrery/index.html",
+        "orrery/scripts/validate-orrery-temporal-observatory.mjs",
+        "orrery/src/generated/temporal-observatory.v1.json",
+        "orrery/src/main.ts",
+        "orrery/src/style.css",
+        "orrery/src/temporal-observatory-audio.ts",
+        "orrery/src/temporal-observatory.test.ts",
+        "orrery/src/temporal-observatory.ts",
+        "package.json",
+        "qa/fivefold-capability-teleology-validation.json",
+        "qa/l42_fence_audit.json",
+        "qa/l42_t0_receipt.json",
+        "scripts/build-orrery-temporal-observatory.py",
+        "tests/test_l42_orrery_temporal_observatory.py"
+      ],
+      "runtimeDiff": [],
+      "forbiddenChangedPaths": [],
+      "unexpectedPaths": []
+    },
+    "R2": {
+      "status": "PASS",
+      "note": "462 -> 386 -> 289 -> 30 taxonomy counts, 462 masks (308 playable / 154 withheld boundary), 462 x 12 = 5544 lifted nodes, 202 dwell singletons, 10 achiral / 452 chiral / 0 chiral dwell collisions, 12-phase transposition equivariance, S_16 prefix-scan parity [0, 0, 11, 11, 0, 0, 11], and byte-accurate SMF-1 MIDI export verified in Vitest 531/531 and focused pytest 7/7"
+    },
+    "R3": {
+      "status": "PASS",
+      "fences": {
+        "1_vocabularyLeaks": {
+          "pass": true,
+          "templateNames": [],
+          "romanNumeralLabels": [],
+          "tonalQualityNames": []
+        },
+        "2_frozenPins": {
+          "pass": true,
+          "pinsUnchanged": true
+        },
+        "3_symbolicFloats": {
+          "pass": true,
+          "note": "scripts/build-orrery-temporal-observatory.py carries zero float literals, zero division nodes, zero exponentiation nodes, and zero forbidden math tokens; temporal-observatory.v1.json and qa/l42_*.json receipts carry zero floats"
+        },
+        "4_CHNull": {
+          "pass": true,
+          "guard": {
+            "namespace": "harmonic.C_H",
+            "status": "unresolved",
+            "value": null
+          }
+        },
+        "5_QEngineSpecUntouched": {
+          "pass": true,
+          "note": "Q engine, quintessence, temporal engine, taxonomy module, temporal core, leaf renderer, SPEC-001, degree ladder spec, orrery audio.ts, and orrery harmony.ts are byte-identical"
+        },
+        "6_HypothesisAndChoiceTags": {
+          "pass": true,
+          "guardsPreserved": true
+        },
+        "7_ZeroLLMCallsDeterminism": {
+          "pass": true,
+          "llmCalls": 0,
+          "twoPassByteIdentical": true
+        },
+        "8_DegreesAndVocabulary": {
+          "pass": true,
+          "note": "degrees 1 through 7, integer shapes, container-native schedules, and planning_evidence authority boundary"
+        }
+      }
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "pinsPass": true,
+  "pass": true
+}
