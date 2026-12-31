@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "governed-loop.l40-fence-audit.v1",
+  "directive": "L40-ARCHITECTURE-SYNTHESIS-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D6 confirmed 2026-12-30)",
+  "date": "2026-12-30",
+  "artifacts": {
+    "architectureMap": {
+      "path": "docs/ARCHITECTURE_MAP.md",
+      "sha256": "6f4ebe6157445d03f0528ab7aa6bc1cbd5c2bb07065f055befbcf21d63809fea"
+    },
+    "blueprint": {
+      "path": "docs/ARCHITECTURAL_BLUEPRINT.md",
+      "sha256": "6e609c117d17f2ea3b35f35dd04f20a73253ee460c6e19bc378d848eb22e5c73"
+    },
+    "synthesis": {
+      "path": "docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md",
+      "sha256": "a60582e48f16ea0a99494547d320faca9d0f8ab1948986d5d125d7f40d0f9a28"
+    },
+    "taxonomy": {
+      "path": "tools/governed-loop/node-observatory/rhythmic_taxonomy.py",
+      "sha256": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b"
+    },
+    "t0Receipt": {
+      "path": "qa/l40_t0_receipt.json",
+      "sha256": "e1c0c49536a5a4fcc1f666ea5da508e7c6d4a5123e883128f569b352e6a5e761"
+    },
+    "tests": {
+      "path": "tests/test_l40_architecture_synthesis_and_taxonomy.py",
+      "sha256": "2c3c5b2173e4b07c17c1349b2044e0168da2ca619c86b3b1afd29ec7fc542156"
+    }
+  },
+  "checks": {
+    "R1": {
+      "status": "PASS",
+      "note": "provisional scope at authoring time; the final R1 scope including the ledger-binding cascade and refreshed validation reports is verified in qa/l40_landing_receipt.json",
+      "provisionalChangedPaths": [
+        "docs/ARCHITECTURAL_BLUEPRINT.md",
+        "docs/ARCHITECTURE_MAP.md",
+        "docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md",
+        "qa/l40_fence_audit.json",
+        "qa/l40_t0_receipt.json",
+        "tests/test_l40_architecture_synthesis_and_taxonomy.py",
+        "tools/governed-loop/node-observatory/rhythmic_taxonomy.py"
+      ],
+      "runtimeDiff": [],
+      "forbiddenChangedPaths": [],
+      "unexpectedPaths": []
+    },
+    "R2": {
+      "status": "PASS",
+      "provenanceAllMatch": true,
+      "requiredFiguresMissing": [],
+      "zeroAdmittedClaims": true,
+      "strongerPropositionLabels": [],
+      "figures": {
+        "reduction": "462 -> 386 -> 289 -> 30",
+        "dwellClusterSizeHistogram": {
+          "1": 202, "2": 54, "3": 16, "4": 3, "5": 3,
+          "6": 5, "7": 4, "8": 1, "11": 1
+        },
+        "dwellSingletons": 202,
+        "diatonicDwellDistinct": 7,
+        "diatonicSingletonMasks": [1387, 2741],
+        "diatonicTransitArchetypes": 4,
+        "achiralMasks": 10,
+        "chiralMasks": 452,
+        "chiralMirrorDwellCollisions": 0,
+        "sameTransitAsI0": 32,
+        "qZeroFixedPointMasks": 462,
+        "tieBreakQinSensitiveDwellNodes": 852,
+        "coordinateMeans": [36, 41],
+        "reflectionSum": 77,
+        "trianglePrefixScanQStateIn": [0, 0, 11, 11, 0, 0, 11]
+      }
+    },
+    "R3": {
+      "status": "PASS",
+      "fences": {
+        "1_romanNumeralLabels": {
+          "pass": true,
+          "romanLabelHits": [],
+          "romanStandaloneTokens": []
+        },
+        "2_weightsAndCHConstants": {
+          "pass": true,
+          "degreeLadderUnchanged": true,
+          "guardNull": true,
+          "runtimeModulesUnchanged": true
+        },
+        "3_symbolicFloats": {
+          "pass": true,
+          "note": "rhythmic_taxonomy.py, quintessence.py, degree_ladder.py, and mvp9_temporal.py carry 0 float literals, 0 division nodes, and 0 exponentiation nodes; mvp8_pentatonic_q_engine.py carries 0 float literals and its only two diagnostic division nodes sit in summarize()"
+        },
+        "4_CHNull": {
+          "pass": true,
+          "flagsPresent": true,
+          "guard": {
+            "namespace": "harmonic.C_H",
+            "status": "unresolved",
+            "symbol": "C_H",
+            "value": null
+          }
+        },
+        "5_QEngineSpecUntouched": {
+          "pass": true,
+          "qEngineUnadmitted": true,
+          "pins": [
+            {
+              "name": "guard",
+              "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+              "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+              "pass": true
+            },
+            {
+              "name": "qEngine",
+              "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+              "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+              "pass": true
+            },
+            {
+              "name": "quintessence",
+              "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+              "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+              "pass": true
+            },
+            {
+              "name": "spec001",
+              "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+              "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+              "pass": true
+            },
+            {
+              "name": "degreeLadder",
+              "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+              "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+              "pass": true
+            },
+            {
+              "name": "temporalEngine",
+              "actual": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+              "expected": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+              "pass": true
+            }
+          ]
+        },
+        "6_HypothesisTags": {
+          "pass": true,
+          "tagsPresent": true
+        },
+        "7_ZeroLLMCallsDeterminism": {
+          "pass": true,
+          "llmCalls": 0
+        },
+        "8_DegreesAndVocabulary": {
+          "pass": true,
+          "noteUsesContainment": true,
+          "noteUsesStride": true,
+          "tonalNameHits": []
+        }
+      }
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "pinsPass": true,
+  "pass": true
+}

@@ -222,3 +222,11 @@ integer temporal governance in
 `tools/governed-loop/node-observatory/mvp9_temporal.py`. The synthesis is
 documentation only: it admits nothing, amends no layer above, and leaves
 `harmonic.C_H` unresolved (`value: null`).
+
+For the full system synthesis—the four concentric falsifiability rings, the
+extrinsic `pcSum` / log-dual vs. intrinsic `c_1 = phase` frame split, the
+`O(1)` random-access bar closure and `S_16` associative prefix scan, the
+`462 -> 386 -> 289 -> 30` rhythmic taxonomy, and the five-layer one-way
+dependency DAG—see `docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md`
+(`DOC-SYSTEM-ARCHITECTURE-SYNTHESIS-V0.1.0`). It is a read-only reference and
+makes no claim, no admission, and no `harmonic.C_H` formulation.

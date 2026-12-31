@@ -252,3 +252,17 @@ remains the one queued candidate staleness (registered in
 This addendum is dated and scoped to the 1.9.0 fixed point; the map body above
 remains anchored to its own landing commit, and this section makes no claim and
 adjudicates no meaning.
+
+---
+
+## 8. `L40` architecture synthesis pointer
+
+For the cross-layer mental model and falsifiability map, see
+`docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md`
+(`DOC-SYSTEM-ARCHITECTURE-SYNTHESIS-V0.1.0`): four concentric falsifiability
+rings, the extrinsic `pcSum` / logarithmic dual vs. intrinsic `c_1 = phase`
+rhythmic frame, `O(1)` random-access bar closure with the `S_16` associative
+prefix scan, the `462 -> 386 -> 289 -> 30` rhythmic taxonomy
+(`tools/governed-loop/node-observatory/rhythmic_taxonomy.py`), and the
+five-layer one-way provenance DAG. This pointer adds no claim and changes no
+layer above.

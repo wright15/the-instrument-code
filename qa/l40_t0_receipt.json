@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "governed-loop.l40-t0.v1",
+  "task": "T0",
+  "directive": "L40-ARCHITECTURE-SYNTHESIS-DIR-1",
+  "directiveRevision": "rev 1 (endorsed; D1-D6 confirmed 2026-12-30)",
+  "date": "2026-12-30",
+  "status": "COMPLETE",
+  "base": {
+    "branch": "l40-architecture-synthesis-taxonomy",
+    "baseCommit": "8e192d755f111ae49efbc14bc95fb08045febb94",
+    "baseLabel": "L39",
+    "mainAlignedAtL39": true,
+    "treeClean": true,
+    "checksumsSha256": "417135ae3e755ef89413b221e8d3d4ed18e4866b4263bc5b5e16d2fbc2fa6551",
+    "guardNamespace": "harmonic.C_H",
+    "guardSha256": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+    "guardStatus": "unresolved",
+    "guardValue": null,
+    "ledgerBytes": 485176,
+    "ledgerLines": 4705,
+    "ledgerSha256": "f141454cfd399bfa6d6e8028f0c0692d27a79b2a91bbe2b08d251faab8ace355",
+    "manifestFileCount": 2110,
+    "manifestSha256": "c8e271d5bbc0f86c0bf3823c34e185257c85a87ec9140d3e77df5323174109c8",
+    "manifestTotalBytes": 306210776
+  },
+  "pins": {
+    "docs/specs/degree-ladder-v0.1.0.md": {
+      "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "match": true
+    },
+    "docs/specs/fivefold_constructs_engine_spec.md": {
+      "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "match": true
+    },
+    "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json": {
+      "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "match": true
+    },
+    "src/fivefold/quintessence.py": {
+      "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "match": true
+    },
+    "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py": {
+      "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/mvp9_temporal.py": {
+      "actual": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "expected": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "match": true
+    },
+    "docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md": {
+      "actual": "a60582e48f16ea0a99494547d320faca9d0f8ab1948986d5d125d7f40d0f9a28",
+      "expected": "a60582e48f16ea0a99494547d320faca9d0f8ab1948986d5d125d7f40d0f9a28",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/rhythmic_taxonomy.py": {
+      "actual": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "expected": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "match": true
+    },
+    "tests/test_l40_architecture_synthesis_and_taxonomy.py": {
+      "actual": "2c3c5b2173e4b07c17c1349b2044e0168da2ca619c86b3b1afd29ec7fc542156",
+      "expected": "2c3c5b2173e4b07c17c1349b2044e0168da2ca619c86b3b1afd29ec7fc542156",
+      "match": true
+    },
+    "docs/ARCHITECTURE_MAP.md": {
+      "actual": "6f4ebe6157445d03f0528ab7aa6bc1cbd5c2bb07065f055befbcf21d63809fea",
+      "expected": "6f4ebe6157445d03f0528ab7aa6bc1cbd5c2bb07065f055befbcf21d63809fea",
+      "match": true
+    },
+    "docs/ARCHITECTURAL_BLUEPRINT.md": {
+      "actual": "6e609c117d17f2ea3b35f35dd04f20a73253ee460c6e19bc378d848eb22e5c73",
+      "expected": "6e609c117d17f2ea3b35f35dd04f20a73253ee460c6e19bc378d848eb22e5c73",
+      "match": true
+    }
+  },
+  "pinMismatches": [],
+  "predeclaredChecks": {
+    "R1": {
+      "name": "Documentation, taxonomy, and pin-suite diff scope with ledger cascade",
+      "criterion": "The commit changes only the L40 synthesis document, taxonomy module, pin suite, two tail cross-link docs, three L40 QA receipts, the decision ledger, MANIFEST.json, CHECKSUMS.sha256, the nine derived ledger-bound cascade outputs, the three refreshed candidate validation reports, and the two validation reports; no frozen runtime, spec, or guard byte changes.",
+      "allowedDiff": [
+        "CHECKSUMS.sha256",
+        "MANIFEST.json",
+        "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "docs/ARCHITECTURAL_BLUEPRINT.md",
+        "docs/ARCHITECTURE_MAP.md",
+        "docs/SYSTEM_ARCHITECTURE_SYNTHESIS.md",
+        "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+        "orrery/src/generated/field-derivation-bundle.v1.json",
+        "orrery/src/generated/taxonomy-read-model.v1.json",
+        "provenance/DECISION_LEDGER.md",
+        "qa/fifth-space-census-validation.json",
+        "qa/fivefold-engine-promotion-evidence.json",
+        "qa/integrated-release-validation.json",
+        "qa/l40_fence_audit.json",
+        "qa/l40_landing_receipt.json",
+        "qa/l40_t0_receipt.json",
+        "qa/pentatonic-binding-audit-closure.json",
+        "qa/shadow-ladder-validation.json",
+        "qa/twin-hub-convergence-validation.json",
+        "qa/validation-prose-consistency.json",
+        "tests/test_l40_architecture_synthesis_and_taxonomy.py",
+        "tools/governed-loop/node-observatory/rhythmic_taxonomy.py"
+      ],
+      "cascadeOutputs": [
+        "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "qa/pentatonic-binding-audit-closure.json",
+        "qa/fivefold-engine-promotion-evidence.json",
+        "qa/fifth-space-census-validation.json",
+        "qa/twin-hub-convergence-validation.json",
+        "qa/shadow-ladder-validation.json",
+        "orrery/src/generated/field-derivation-bundle.v1.json",
+        "orrery/src/generated/taxonomy-read-model.v1.json",
+        "orrery/src/generated/d-tier-taxonomy-dataset.v1.json"
+      ],
+      "cascadeSemanticInvariance": "Only ledger-reference fields, candidate/report fingerprints, byte hashes, and derived validation diagnostics may differ in the cascade outputs; all semantic and structural content is invariant after normalization.",
+      "forbiddenDiff": [
+        "docs/specs/fivefold_constructs_engine_spec.md",
+        "docs/specs/degree-ladder-v0.1.0.md",
+        "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json",
+        "src/fivefold/quintessence.py",
+        "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py",
+        "tools/governed-loop/node-observatory/mvp9_temporal.py"
+      ],
+      "validationReports": [
+        "qa/integrated-release-validation.json",
+        "qa/validation-prose-consistency.json"
+      ]
+    },
+    "R2": {
+      "name": "Taxonomy and prefix-scan numerical fidelity",
+      "criterion": "The taxonomy and its pins match the live frozen engine: 462 masks reduce to 386 weight vectors, 289 dwell d-vectors, and 30 transit d-vectors; dwell cluster histogram {1:202,2:54,3:16,4:3,5:3,6:5,7:4,8:1,11:1}; 7/7 diatonic dwell vectors distinct with Ionian 2741 and Locrian 1387 singletons; 4 diatonic transit archetypes; chiral mirror 10 achiral / 452 chiral / 0 chiral dwell collisions / 32 transit mirrors; q_in=0 fixed on 462/462 masks; 852 dwell nodes Q3 Tier-2 q_in-sensitive; S_16 prefix scan equals sequential build_trace qStateIn [0,0,11,11,0,0,11] on the 7-bar Major-Mode Triangle."
+    },
+    "R3": {
+      "name": "Eight-fence and vocabulary compliance",
+      "criterion": "All eight fences pass: no Roman-numeral-led labels; no weights or C_H constants added to the ontology or degree ladder; zero symbolic floats in symbolic rules (0 AST float/Div/Pow in rhythmic_taxonomy.py, quintessence.py, degree_ladder.py, mvp9_temporal.py; mvp8_pentatonic_q_engine.py only summarize diagnostics); harmonic.C_H null with the five guard flags; Q engine, quintessence.py, SPEC-001, degree-ladder, and mvp9_temporal.py byte-identical and unadmitted; hypothesis/choice tags present; 0 LLM calls and deterministic execution; degrees 1-7 and stride; single dedicated commit on the review branch, no push, no tag."
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "repoWrites": 1,
+  "stopRulesTriggered": []
+}
