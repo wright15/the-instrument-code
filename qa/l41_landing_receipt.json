@@ -1,0 +1,401 @@
+{
+  "authorization": {
+    "D1": "confirmed: land additive zero-float temporal core and leaf observatory driver; no frozen byte changes; harmonic.C_H null",
+    "D2": "confirmed: pin elastic K {5, 6, 8, 12, 16} and the deterministic integer meter map",
+    "D3": "confirmed: variable-duration SMF-1 MIDI with 0x58 meter meta-events, legato fade, and isolated pad, lead, and primary stems",
+    "D4": "confirmed: score-true MIDI audit, SeamMeter, terminal-silence, two-pass determinism, and multi-office stem Law-3 gates",
+    "D5": "confirmed: pin scratch audio digests in this receipt only; no binary audio in git; exact eleven-script ledger cascade",
+    "D6": "confirmed: single dedicated commit, fast-forward main, push origin main, no tag, 0 LLM calls"
+  },
+  "base": {
+    "baseCommit": "f9f5a08d84a58743cd8cda30380674836052b92b",
+    "baseLabel": "L40",
+    "branch": "l41-temporal-node-observatory",
+    "fastForwardMain": true,
+    "mainMutation": true,
+    "push": true,
+    "tag": false
+  },
+  "benchmarks": [
+    {
+      "b4aMicroR": 966402,
+      "b4bMarginMicroR": 604808,
+      "barCount": 12,
+      "label": "l41-andalusian-multi-office",
+      "maxDepthMilliDb": 5645,
+      "medianDepthMilliDb": 2109,
+      "microStepCount": 119,
+      "offices": 4,
+      "pass": true,
+      "reRenderMatch": true,
+      "terminalMaxAbsLast32": 0
+    },
+    {
+      "b4aMicroR": 985379,
+      "b4bMarginMicroR": 354148,
+      "barCount": 13,
+      "label": "l41-triangle-two-phase",
+      "maxDepthMilliDb": 7257,
+      "medianDepthMilliDb": 2417,
+      "microStepCount": 118,
+      "offices": 3,
+      "pass": true,
+      "reRenderMatch": true,
+      "terminalMaxAbsLast32": 1
+    },
+    {
+      "b4aMicroR": 961451,
+      "b4bMarginMicroR": 984135,
+      "barCount": 13,
+      "label": "l41-elastic-k-arc",
+      "maxDepthMilliDb": 4722,
+      "medianDepthMilliDb": 2044,
+      "microStepCount": 118,
+      "offices": 5,
+      "pass": true,
+      "reRenderMatch": true,
+      "terminalMaxAbsLast32": 1
+    }
+  ],
+  "cascade": {
+    "outputs": [
+      {
+        "path": "canonical/fivefold-incubator/fifth-space-census-v0.json",
+        "postBytes": 194194,
+        "postSha256": "5ce0b80a67373ea5e77a4c43d39a089e984bc1046a9a5c058381b8e15e3c1932"
+      },
+      {
+        "path": "canonical/fivefold-incubator/shadow-ladder-v0.json",
+        "postBytes": 3927,
+        "postSha256": "6e121b4d4af6fb2f31be6bad66ae32675f11ac9c2c46a749a43c319dabf89328"
+      },
+      {
+        "path": "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+        "postBytes": 12645,
+        "postSha256": "84a495c8dabbaddc320f16e1ec5370446ecb165d2c306184d9603b05710df6a8"
+      },
+      {
+        "path": "qa/pentatonic-binding-audit-closure.json",
+        "postBytes": 4552,
+        "postSha256": "50d4602428d33efad5d2daeefb68aa08a4b81a91f0f3950e5d29ef58c7e863cb"
+      },
+      {
+        "path": "qa/fivefold-engine-promotion-evidence.json",
+        "postBytes": 23220,
+        "postSha256": "73d8564a5f342c65cca2c9c64b29405e449d70c375d114129504b35e892df9fa"
+      },
+      {
+        "path": "qa/fifth-space-census-validation.json",
+        "postBytes": 16323,
+        "postSha256": "13579ca7049adc8890bfe4a32d457ea53282a46628041e37ff20dbc2401097b9"
+      },
+      {
+        "path": "qa/twin-hub-convergence-validation.json",
+        "postBytes": 5369,
+        "postSha256": "8f1d115342a34106d0f16400d1c6e7fef7fc4588451ae5943e22a2de142df431"
+      },
+      {
+        "path": "qa/shadow-ladder-validation.json",
+        "postBytes": 5382,
+        "postSha256": "c6c67760c9eed92169278fe44192a79498e24d0b57cd4934c69c8478dc550a94"
+      },
+      {
+        "path": "orrery/src/generated/taxonomy-read-model.v1.json",
+        "postBytes": 664518,
+        "postSha256": "252a3dfb2cdc831267e4b2d3fd75d9742e02bf7589ab379688c3fe150e31bbae"
+      },
+      {
+        "path": "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+        "postBytes": 66006,
+        "postSha256": "239912cf62fa303d5eab0e6408148974fcc882f4824928a7b0639e6d1ac30470"
+      },
+      {
+        "path": "orrery/src/generated/field-derivation-bundle.v1.json",
+        "postBytes": 2783,
+        "postSha256": "3080dee1b52bff45784c9a3bfd110af6dd60859e17cc40811c83cab9b603bacf"
+      }
+    ],
+    "scripts": [
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-fifth-space-census.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-shadow-ladder.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/generate-twin-hub-convergence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-pentatonic-binding-audit-closure.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/build-fivefold-engine-promotion-evidence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-fifth-space-census.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-twin-hub-convergence.py"
+      },
+      {
+        "exit": 0,
+        "runner": "python",
+        "script": "scripts/validate-shadow-ladder.py"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-taxonomy-read-model.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-orrery-d-tier-taxonomy-dataset.mjs"
+      },
+      {
+        "exit": 0,
+        "runner": "node",
+        "script": "scripts/build-field-derivation-bundle.mjs"
+      }
+    ],
+    "semanticInvariancePass": true
+  },
+  "closure": {
+    "fieldDerivationBundle": {
+      "bundleFingerprint": "82bc59329225a4b0a8077d1b7c67b251f3000c33c3597cece7c02709b81efcad",
+      "stale": false
+    },
+    "manifestBeforeReceipt": {
+      "checksumsSha256": "375e01fa95fe7dfe3b3bf4286fb902347b333d0c548f3f93be121e50b125bea7",
+      "fileCount": 2121,
+      "sha256": "0285b208f4312e921941949c8540f9ddf5cc523d1ea6825a59cee04cc6ecc1af",
+      "totalBytes": 306372631
+    },
+    "manifestNote": "MANIFEST.json and CHECKSUMS.sha256 are regenerated after this receipt is written so the receipt is included; manifestBeforeReceipt records the pre-inclusion state.",
+    "prose": {
+      "verdict": "PASS",
+      "violations": 0
+    },
+    "release": {
+      "checksFailed": 0,
+      "checksPassed": 418,
+      "releaseId": "seven-governors-integrated-1.9.0",
+      "verdict": "PASS"
+    }
+  },
+  "commit": {
+    "branch": "l41-temporal-node-observatory",
+    "mainMutation": true,
+    "message": "build(l41): land temporal node observatory",
+    "push": true,
+    "singleCommit": true,
+    "tag": false
+  },
+  "date": "2026-12-31",
+  "diffScope": {
+    "changedCount": 21,
+    "changedPaths": [
+      "CHECKSUMS.sha256",
+      "MANIFEST.json",
+      "canonical/fivefold-incubator/fifth-space-census-v0.json",
+      "canonical/fivefold-incubator/shadow-ladder-v0.json",
+      "canonical/fivefold-incubator/twin-hub-convergence-v0.json",
+      "orrery/src/generated/d-tier-taxonomy-dataset.v1.json",
+      "orrery/src/generated/field-derivation-bundle.v1.json",
+      "orrery/src/generated/taxonomy-read-model.v1.json",
+      "provenance/DECISION_LEDGER.md",
+      "qa/fifth-space-census-validation.json",
+      "qa/fivefold-engine-promotion-evidence.json",
+      "qa/integrated-release-validation.json",
+      "qa/l41_fence_audit.json",
+      "qa/l41_landing_receipt.json",
+      "qa/l41_t0_receipt.json",
+      "qa/pentatonic-binding-audit-closure.json",
+      "qa/shadow-ladder-validation.json",
+      "qa/twin-hub-convergence-validation.json",
+      "tests/test_l41_temporal_node_observatory.py",
+      "tools/governed-loop/node-observatory/node_observatory_temporal.py",
+      "tools/governed-loop/node-observatory/temporal_observatory_core.py"
+    ],
+    "forbidden": [],
+    "pass": true,
+    "runtimeDiff": [],
+    "unexpected": []
+  },
+  "directive": "L41-TEMPORAL-NODE-OBSERVATORY",
+  "directiveRevision": "rev 1",
+  "guardFlags": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "ledger": {
+    "after": {
+      "bytes": 497289,
+      "lines": 4745,
+      "sha256": "6dc72e398227389d3ccaa89588f62bc33984cd8b9a154771efd55e7add967daa"
+    },
+    "before": {
+      "bytes": 490208,
+      "lines": 4725,
+      "sha256": "ef53d2bcb2584a6c6bc9e7a3a7247b9797ebafe0c7111e629fd109303cf4444e"
+    },
+    "entryOccurrences": 1,
+    "prefixIdentity": true
+  },
+  "llmCalls": 0,
+  "provenance": {
+    "core": {
+      "path": "tools/governed-loop/node-observatory/temporal_observatory_core.py",
+      "sha256": "84ff075dc16fbcb12357fcb54bded19ab7cd3153b7dcacf7662b13e84722fb71"
+    },
+    "fenceAudit": {
+      "path": "qa/l41_fence_audit.json",
+      "sha256": "e17c7a4ccd10def536ea3778bd93edc9b28f4c79231e6ee92dce837486ae9d92"
+    },
+    "leaf": {
+      "path": "tools/governed-loop/node-observatory/node_observatory_temporal.py",
+      "sha256": "d3cd0fcdfb21544d79d24832e7adbd9f08a9b12883c6e73a308ab70f85a4c208"
+    },
+    "t0Receipt": {
+      "path": "qa/l41_t0_receipt.json",
+      "sha256": "e80d12178dcadb1b97abac615bdf61da3801ef332ae8b84128f455ca25e7fec5"
+    },
+    "tests": {
+      "path": "tests/test_l41_temporal_node_observatory.py",
+      "sha256": "974ec648a13d2d03a244a46dcb161d27319a7ae93e12c546c5872f3d87da27e6"
+    }
+  },
+  "repoWrites": 21,
+  "schemaVersion": "governed-loop.l41-landing-receipt.v1",
+  "scratch": {
+    "benchmarkReceipt": {
+      "path": "/tmp/opencode/l41_sessions/l41_benchmarks_receipt.json",
+      "sha256": "553ff09456246c698dda1fed3d98395185bc760eb0ee1b7ca20c36daa4194739"
+    },
+    "outDir": "/tmp/opencode/l41_sessions",
+    "packages": [
+      {
+        "label": "l41-andalusian-multi-office",
+        "leadStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office-lead.wav",
+          "sha256": "2bb2500de58825e1f7ba63e497b0ee788489d26e77e5a9b557bb273b4d99c5a7"
+        },
+        "midi": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office.mid",
+          "sha256": "48f811ec9a33afe99284be8c037f1b69f50bedfe27b2e41cd0c4bba2381b0827"
+        },
+        "mixWav": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office.wav",
+          "sha256": "efe67151c32c6aafcdf60b4caa70f9ab2442705312facb0b96a2a7a524558248"
+        },
+        "padStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office-pad.wav",
+          "sha256": "5ab03a0341876f8c3dd24d49058c8c82c09e3fff7a69f6a074bb59e562d21e2b"
+        },
+        "primaryStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office-primary.wav",
+          "sha256": "a4ea1a62f131a0513cfa344fa335d9837b10abbfc6bdf8ac4870b390a6be5460"
+        },
+        "schedule": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office.json",
+          "sha256": "9c8da7ce4f03975a34997b96689541789ba599b92f4cfe860564d186a130ac3c"
+        },
+        "sessionSheet": {
+          "path": "/tmp/opencode/l41_sessions/l41-andalusian-multi-office_session_sheet.md",
+          "sha256": "0f0d4efe57aad02ff39b85138d0c7d52db5ebacf2747fb59cdb01a60ecccec64"
+        }
+      },
+      {
+        "label": "l41-triangle-two-phase",
+        "leadStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase-lead.wav",
+          "sha256": "7e02f8b6b56e3c7a42b608db2238c03c8924d10c7f2b2cee312f8eeb399fcb86"
+        },
+        "midi": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase.mid",
+          "sha256": "d3e15a055328dde1bb3a5888322edca3951f8c44945e607001437173287abc8d"
+        },
+        "mixWav": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase.wav",
+          "sha256": "a61675c6d9795e5468589fb4afe7291f1643d9f77171263062b7b0d289d947b1"
+        },
+        "padStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase-pad.wav",
+          "sha256": "42d0129ecbefdba3b5bd80d4670a5162486382a04949864ffb5a9fd7fdd9b11f"
+        },
+        "primaryStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase-primary.wav",
+          "sha256": "b8e13d76b8413801d7d0f4c74de163a93c9b0a104d7c6ff3ccd9c990fce7328b"
+        },
+        "schedule": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase.json",
+          "sha256": "4acc4a11b620abc7aa1e83fac70e51930e4b74c84000d952a735fd8c64f9b8cb"
+        },
+        "sessionSheet": {
+          "path": "/tmp/opencode/l41_sessions/l41-triangle-two-phase_session_sheet.md",
+          "sha256": "99924edbb955ee9c610e7d9e29f069273779053470744545a88087c194fe6239"
+        }
+      },
+      {
+        "label": "l41-elastic-k-arc",
+        "leadStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc-lead.wav",
+          "sha256": "e633e4cfb4e4bfcd8282820ef5776645aa0ecbe4117538357c1b29c2a51ca43c"
+        },
+        "midi": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc.mid",
+          "sha256": "2d72f25e2749f54ad5fcab2ba5e6036e0957484e9d9af0a4ebada76ff0b5e9ad"
+        },
+        "mixWav": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc.wav",
+          "sha256": "24d59a1e4116ae1fbe4b5e62a537d450094a726b34a83f69188e432dd5d37eeb"
+        },
+        "padStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc-pad.wav",
+          "sha256": "fda54d9ce832a5e2eb44a656f1cf3be8bd291878f53f3c1e9ea337d0461cda7f"
+        },
+        "primaryStem": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc-primary.wav",
+          "sha256": "8875f282a6bf1033af626092ea300418135fe14e3086f85d787566dd1313599a"
+        },
+        "schedule": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc.json",
+          "sha256": "d41a84e526560bad0a000a7eec3928df75bb4c6aa64bb79cd120c5c7553afa2f"
+        },
+        "sessionSheet": {
+          "path": "/tmp/opencode/l41_sessions/l41-elastic-k-arc_session_sheet.md",
+          "sha256": "3ce2376be3b6251cb6e929b77bc01b7e38b1310dbc5253f40aefe9899d0e07dc"
+        }
+      }
+    ]
+  },
+  "status": "COMPLETE",
+  "stopRulesTriggered": [],
+  "task": "landing"
+}

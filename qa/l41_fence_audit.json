@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "governed-loop.l41-fence-audit.v1",
+  "directive": "L41-TEMPORAL-NODE-OBSERVATORY",
+  "directiveRevision": "rev 1",
+  "date": "2026-12-31",
+  "artifacts": {
+    "core": {
+      "path": "tools/governed-loop/node-observatory/temporal_observatory_core.py",
+      "sha256": "84ff075dc16fbcb12357fcb54bded19ab7cd3153b7dcacf7662b13e84722fb71"
+    },
+    "leaf": {
+      "path": "tools/governed-loop/node-observatory/node_observatory_temporal.py",
+      "sha256": "d3cd0fcdfb21544d79d24832e7adbd9f08a9b12883c6e73a308ab70f85a4c208"
+    },
+    "tests": {
+      "path": "tests/test_l41_temporal_node_observatory.py",
+      "sha256": "974ec648a13d2d03a244a46dcb161d27319a7ae93e12c546c5872f3d87da27e6"
+    },
+    "t0Receipt": {
+      "path": "qa/l41_t0_receipt.json",
+      "sha256": "e80d12178dcadb1b97abac615bdf61da3801ef332ae8b84128f455ca25e7fec5"
+    }
+  },
+  "checks": {
+    "R1": {
+      "status": "PASS",
+      "note": "provisional scope at authoring time; the final R1 scope including the ledger-binding cascade and refreshed validation reports is verified in qa/l41_landing_receipt.json",
+      "provisionalChangedPaths": [
+        "qa/l41_fence_audit.json",
+        "qa/l41_t0_receipt.json",
+        "tests/test_l41_temporal_node_observatory.py",
+        "tools/governed-loop/node-observatory/node_observatory_temporal.py",
+        "tools/governed-loop/node-observatory/temporal_observatory_core.py"
+      ],
+      "runtimeDiff": [],
+      "forbiddenChangedPaths": [],
+      "unexpectedPaths": []
+    },
+    "R2": {
+      "status": "PASS",
+      "note": "elastic K closure and meter mapping verified in the focused suite; benchmark audit values pinned in the scratch receipt digest and landing receipt"
+    },
+    "R3": {
+      "status": "PASS",
+      "fences": {
+        "1_vocabularyLeaks": {
+          "pass": true,
+          "templateNames": [],
+          "romanNumeralLabels": [],
+          "tonalQualityNames": []
+        },
+        "2_frozenPins": {
+          "pass": true,
+          "pinsUnchanged": true
+        },
+        "3_symbolicFloats": {
+          "pass": true,
+          "note": "temporal_observatory_core.py carries zero float literals, zero division nodes, zero exponentiation nodes, and zero forbidden math tokens; benchmark and landing receipts carry integer milli and micro units only"
+        },
+        "4_CHNull": {
+          "pass": true,
+          "guard": {
+            "namespace": "harmonic.C_H",
+            "status": "unresolved",
+            "value": null
+          }
+        },
+        "5_QEngineSpecUntouched": {
+          "pass": true,
+          "note": "Q engine, quintessence, temporal engine, taxonomy module, SPEC-001, and degree ladder spec are byte-identical"
+        },
+        "6_HypothesisAndChoiceTags": {
+          "pass": true,
+          "guardsPreserved": true
+        },
+        "7_ZeroLLMCallsDeterminism": {
+          "pass": true,
+          "llmCalls": 0,
+          "twoPassByteIdentical": true
+        },
+        "8_DegreesAndVocabulary": {
+          "pass": true,
+          "note": "degrees 1 through 7, integer shapes, and container-native session sheets"
+        }
+      }
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "pinsPass": true,
+  "pass": true
+}

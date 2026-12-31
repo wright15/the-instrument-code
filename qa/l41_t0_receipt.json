@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "governed-loop.l41-t0.v1",
+  "task": "T0",
+  "directive": "L41-TEMPORAL-NODE-OBSERVATORY",
+  "directiveRevision": "rev 1",
+  "date": "2026-12-31",
+  "status": "COMPLETE",
+  "base": {
+    "branch": "l41-temporal-node-observatory",
+    "baseCommit": "f9f5a08d84a58743cd8cda30380674836052b92b",
+    "baseLabel": "L40",
+    "mainAlignedAtL40": true,
+    "treeClean": true,
+    "checksumsSha256": "5bbf6b9766a23aa9da1e21fb4dcfb53a1b87c9d46d07d6b608795c862eaf52a5",
+    "ledgerBytes": 490208,
+    "ledgerLines": 4725,
+    "ledgerSha256": "ef53d2bcb2584a6c6bc9e7a3a7247b9797ebafe0c7111e629fd109303cf4444e",
+    "manifestFileCount": 2116,
+    "manifestSha256": "d6dd901db4c21c6dcb93c3110257a5bd5f5380bea17068722ae77a8cd4215b2d",
+    "manifestTotalBytes": 306280199,
+    "guardNamespace": "harmonic.C_H",
+    "guardSha256": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+    "guardStatus": "unresolved",
+    "guardValue": null
+  },
+  "pins": {
+    "seven-governors-harmonic-invariants-v0.1.0/canonical/compression-namespace-guard.json": {
+      "actual": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "expected": "74aa4024d80b89feeecb09ad7d77d9b520542737a9e00ded70e50267324ef2a5",
+      "match": true
+    },
+    "src/fivefold/quintessence.py": {
+      "actual": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "expected": "eefd7e1e060189261c8063652d2ed73a09b16d3ffdcb9f259502a107ef9ceaa0",
+      "match": true
+    },
+    "tools/governed-loop/mvp8/task-b/mvp8_pentatonic_q_engine.py": {
+      "actual": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "expected": "6be94eee1573dcfeabf6980331118acb3682a4925c1349eed78e61a3f8d29f23",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/mvp9_temporal.py": {
+      "actual": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "expected": "b5ffdfc6de6d5e626a9ba0dc0b2a3628c311f4258684f14004543e7b4f45b9da",
+      "match": true
+    },
+    "tools/governed-loop/node-observatory/rhythmic_taxonomy.py": {
+      "actual": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "expected": "7c71539e86dc417d828dc386b9712bcba44284b806e2f132ba35e54573c3914b",
+      "match": true
+    },
+    "docs/specs/fivefold_constructs_engine_spec.md": {
+      "actual": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "expected": "55eb1779a4025da995771fc4519e67cd9f5d67ebedb53648c4192eddfa4d8990",
+      "match": true
+    },
+    "docs/specs/degree-ladder-v0.1.0.md": {
+      "actual": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "expected": "7c3c403c9236c21f9c21d23018e6069023318f0bb765315743020cffca2228e6",
+      "match": true
+    }
+  },
+  "pinMismatches": [],
+  "predeclaredChecks": {
+    "R1": {
+      "name": "Additive temporal core, leaf driver, pin suite, and frozen upstream scope",
+      "criterion": "L41 is strictly additive under tools/governed-loop/node-observatory/ plus tests/test_l41_temporal_node_observatory.py, QA receipts, the ledger entry, the required ledger cascade, MANIFEST.json, and CHECKSUMS.sha256; all seven frozen upstream pins remain byte-identical."
+    },
+    "R2": {
+      "name": "Elastic K integer closure and score-true MIDI audit",
+      "criterion": "All K in {5, 6, 8, 12, 16} close exactly as integers with the deterministic meter map, zero closure failures, zero out-of-mask pad or lead notes, zero dyad unison leaks, zero unsafe structural landings, and exact variable-duration onset and gate-off tick match."
+    },
+    "R3": {
+      "name": "Two-pass determinism, SeamMeter, terminal silence, and stem Law-3 gates",
+      "criterion": "Two-pass WAV, MIDI, and stem bytes match; every variable-duration boundary passes SeamMeter median below 6000 milli-dB and max below 12000 milli-dB; terminal last-32 max below 10; zero clipped or non-finite samples; all three multi-office benchmarks pass B4'a' at or above 900000 micro-R and B4'b' at positive margin."
+    }
+  },
+  "guards": {
+    "causationClaim": false,
+    "globalCHNull": true,
+    "gov517_correspondence_claimed": false,
+    "llmCalls": 0,
+    "physicalQuantityClaim": false,
+    "tierClassifier": false
+  },
+  "llmCalls": 0,
+  "repoWrites": 1,
+  "stopRulesTriggered": []
+}
